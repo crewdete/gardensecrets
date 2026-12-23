@@ -1,0 +1,64 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Gardensecrets: guia das fases</title><style>
+@page{size:A4;margin:16mm 16mm 17mm}
+body{font:10.3pt/1.45 Inter,sans-serif;color:#302f26;margin:0}
+h1{font-size:27pt;margin:0 0 2mm;letter-spacing:-.5px}h2{font-size:17pt;margin:0 0 2mm;border-bottom:2px solid #302f26;padding-bottom:1.5mm}
+h3{font-size:11.5pt;margin:5mm 0 1.5mm}p{margin:0 0 2.5mm}section{break-before:page}section.first{break-before:auto}
+table{border-collapse:collapse;width:100%;font-size:9.3pt;margin:1mm 0 3mm}th{background:#302f26;color:#fff;text-align:left}
+td,th{border:1px solid #b0afa6;padding:1.5mm 2mm;vertical-align:top}tr{break-inside:avoid}h3{break-after:avoid}
+ol,ul{margin:0 0 2mm;padding-left:5.5mm}li{margin-bottom:1mm}code{font:8.8pt 'DejaVu Sans Mono',monospace}
+.t{color:#66655a;margin-bottom:3mm}img{width:100%;image-rendering:pixelated;border:1px solid #302f26}.two{display:flex;gap:5mm}.two>div{flex:1}
+.cap{font-size:8.8pt;color:#66655a;margin-top:1mm}.box{background:#efeee8;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}.box p:last-child{margin:0}
+</style>
+<section class="first"><h1>Gardensecrets</h1><p class="t">Guia das fases, versão 1. Vai mudando conforme a gente faz cada parte.</p>
+<p>1864. Uma criança de uns 10 anos se muda para uma casa barata, com uma floresta no quintal. Aos poucos ela descobre que o antigo prefeito matou a família do médico em 1824 e escondeu os corpos no poço.</p>
+<h3>A verdade</h3><p>O prefeito tinha inveja do médico e devia muito dinheiro a ele. Encomendou uma caixa enorme, matou a família, jogou a caixa trancada no poço e queimou a casa para parecer acidente. Os corpos nunca apareceram.</p>
+<h3>Quem é quem</h3><table><tr><th>Personagem<th>O que sabe<th>O que quer<th>O que dá
+<tr><td>Mãe<td>Que a casa foi barata demais<td>Que a criança não vá longe<td>A primeira conversa
+<tr><td>Walter, lenhador<td>O prefeito pediu uma caixa para 4 pessoas, 3 dias antes do fogo<td>O cachorro; que alguém acredite nele<td>Machado
+<tr><td>Rosa, apicultora<td>A lanterna do poço apagou antes do incêndio<td>As colmeias livres dos bichos<td>Cachorro, 2 velas, 2 fósforos
+<tr><td>Tom, pesquisador<td>O poço foi tapado na manhã seguinte<td>O diário do prefeito<td>Planta dos túneis
+<tr><td>Edith, esposa do prefeito<td>Tudo<td>Que a família seja libertada<td>Página arrancada do diário
+<tr><td>Henry, filho do médico<td>É uma das almas<td>Sair do poço<td>O final</table>
+<h3>As 6 partes</h3><table><tr><th>Parte<th>Lugar<th>Tempo<th>Termina quando<tr><td>1<td>Quintal<td>6 min<td>Tu pega a espada<tr><td>2<td>Floresta<td>10 min<td>O cachorro volta para o Walter<tr><td>3<td>Biblioteca<td>12 min<td>Tu ganha o machado<tr><td>4<td>Escritório do prefeito<td>8 min<td>Tu ganha a planta dos túneis<tr><td>5<td>Túneis<td>12 min<td>Tu ganha a página arrancada<tr><td>6<td>Poço<td>12 min<td>A família é libertada</table><p class="cap">Total estimado: 60 minutos. Os tempos são um palpite até a gente jogar.</p></section>
+
+<section><h2>Tela, peças e diálogo</h2>
+<img src="tela-grade.png" style="width:128mm;display:block;margin:0 auto"><p class="cap">Desenho provisório, só para mostrar as medidas. Cada quadrado laranja é um bloquinho de 8x8.</p>
+<table><tr><th>O quê<th>Medida<tr><td>Tela inteira<td>200x120 pixels = 25x15 bloquinhos (375)<tr><td>Mapa<td>25x13 bloquinhos (325)<tr><td>Painel embaixo<td>25x2 bloquinhos (50)<tr><td>Cores<td>Clara <code>#B0AFA6</code> e escura <code>#302F26</code></table>
+<div class="two"><div><img src="tela-dialogo.png"><p class="cap">Caixa de até 19x6 bloquinhos: 4 linhas de 17 letras. A caixinha do rosto tem 5x5.</p></div><div><img src="tela-tunel.png"><p class="cap">Vela: tudo visível até 2 bloquinhos, quadriculado até 4, preto depois. Dá para ajustar.</p></div></div>
+<h3>O rosto no diálogo</h3><p>Tu desenha só o rosto, em <b>24x24</b>, na <b>cor clara e com fundo transparente</b>, porque a caixinha é escura. A caixa, a moldura, a setinha e o texto são feitos no código. Nomes: <code>spr_face_mom</code>, <code>spr_face_walter</code>, <code>spr_face_rosa</code>, <code>spr_face_tom</code>, <code>spr_face_edith</code>, <code>spr_face_henry</code>.</p></section>
+
+<section><h2>Parte 1: Quintal</h2><p class="t">Dia. Lugares: frente da casa, quintal com o poço, casa na árvore.</p>
+<ol><li><b>Cutscene 1:</b> tela preta e texto: <i>"1864. A new town. A new house."</i> A casa aparece, e a criança chega com a mãe.</li><li>A mãe diz: <i>"Go play. Don't go too far."</i></li><li>O poço está tapado com tábuas, e a lanterna, apagada: <i>"It hasn't been lit in years."</i></li><li>Um mato alto fecha o caminho da floresta.</li><li>Tu junta 8 sticks e conserta a escada da casa na árvore.</li><li>Lá em cima está uma espada de madeira com o nome <i>Henry</i>.</li></ol>
+<table><tr><th>Item<th>Onde ou quem dá<th>Para que serve<tr><td>8 sticks<td>Espalhados pelo quintal<td>Consertar a escada<tr><td>Espada de madeira<td>Casa na árvore<td>Cortar mato, lutar e devolver ao Henry no fim</table>
+<h3>O que tu desenha</h3><table><tr><th>Sprite<th>Tamanho<tr><td><code>spr_player_right</code>, <code>_left</code>, <code>_up</code>, <code>_down</code><td>8x8<tr><td><code>spr_mom</code><td>8x8<tr><td><code>spr_face_mom</code><td>24x24<tr><td><code>spr_house</code> e <code>spr_door</code><td>40x32 e 8x8<tr><td><code>spr_well_closed</code> e <code>spr_lantern_off</code><td>16x16 e 8x8<tr><td><code>spr_treehouse</code> e <code>spr_tree</code><td>32x40<tr><td><code>spr_ladder_broken</code> e <code>spr_ladder</code><td>8x16<tr><td><code>spr_stick</code>, <code>spr_sword</code>, <code>spr_key</code><td>8x8<tr><td><code>spr_heart_full</code>, <code>_half</code>, <code>_empty</code><td>8x8<tr><td><code>spr_bush</code> (mato que quebra)<td>8x8<tr><td><code>spr_tiles_garden</code>: grama, terra, cerca, piso, parede<td>várias peças de 8x8 lado a lado</table>
+<div class="box"><p><b>O que eu programo:</b> movimento, colisão, diálogo, coleta, painel, escada, espada, mato com 50% de chance de coração, troca de tela e cutscene 1.</p></div></section>
+
+<section><h2>Parte 2: Floresta</h2><p class="t">Dia. Lugares: cabana do Walter, floresta que se repete, casa da Rosa.</p>
+<ol><li>Tu corta o mato e acha o Walter: <i>"Have you seen my dog? He always follows the stumps."</i></li><li><b>Puzzle 1:</b> se tu errar o caminho, a floresta se repete. Os tocos mostram a direção certa.</li><li>Na casa da Rosa, o cachorro está preso pelos bichos que invadiram as colmeias.</li><li>Tu derrota os bichos. Rosa conta que o médico acendia a lanterna para avisar que estava atendendo, e que ela apagou antes do fogo.</li><li>Tu devolve o cachorro. Walter conta da caixa para 4 pessoas e que ninguém acreditou nele.</li></ol>
+<table><tr><th>Item<th>Quem dá<th>Para que serve<tr><td>2 velas e 2 fósforos<td>Rosa, pelas colmeias<td>1 par nos túneis, 1 par na lanterna do poço<tr><td>Cachorro<td>Está na casa da Rosa<td>Levar para o Walter<tr><td>Pista: caixa<td>Walter<td>Puzzle 2<tr><td>Pista: lanterna<td>Rosa<td>Puzzle 2</table>
+<p><b>Bichos:</b> andam sozinhos numa área de 6x6, perseguem quem entra e desistem quando a pessoa sai. Encostar tira meio coração.</p>
+<h3>O que tu desenha</h3><p>8x8: Walter, Rosa, cachorro, bicho, toco, colmeia, vela, fósforo. 24x24: rostos do Walter e da Rosa. 24x8: tronco caído. 40x32: cabana e casa da Rosa. Peças de floresta.</p></section>
+
+<section><h2>Parte 3: Biblioteca</h2><p class="t">Dia. Lugares: fachada, salão de leitura, volta à cabana do Walter.</p>
+<ol><li>Tom pesquisa o incêndio de 1824. Na parede tem um desenho: <i>"A house beside a well."</i></li><li>Ele conta que o poço foi tapado na manhã seguinte.</li><li><b>Puzzle 2:</b> o quadro do Tom tem 4 acontecimentos fora de ordem. O certo é: <b>caixa, lanterna apaga, fogo, poço tapado</b>.</li><li>Tom percebe que não foi acidente e aponta a porta trancada do antigo escritório do prefeito.</li><li>Tu conta ao Walter que alguém acredita nele, e ele te dá o machado.</li></ol>
+<table><tr><th>Item<th>Quem dá<th>Para que serve<tr><td>Pista: poço tapado<td>Tom<td>Puzzle 2<tr><td>Machado<td>Walter<td>Quebrar a porta do escritório e as tábuas do poço</table>
+<h3>O que tu desenha</h3><p>8x8: Tom, machado, mesa, cadeira, porta trancada. 24x24: rosto do Tom. 16x16: estante e desenho da parede. 32x24: quadro de pistas. 48x40: fachada. Peças de piso e parede.</p></section>
+
+<section><h2>Parte 4: Escritório do prefeito</h2><p class="t">Lugar: sala escondida atrás da biblioteca.</p>
+<ol><li>Tu quebra a porta com o machado.</li><li>Acha uma pá com uma mancha escura.</li><li>Acha o diário, que abre em <b>tela cheia</b>: A/D vira a página, espaço fecha.</li></ol>
+<table><tr><th>Página do diário<th>O que revela<tr><td>1<td>Todos amam o médico. O prefeito tem inveja<tr><td>2<td>Ele deve muito dinheiro ao médico<tr><td>3<td>Ele encomenda a caixa ao Walter<tr><td>4<td>Ele mata a família<tr><td>5<td>Ele queima a casa. Todos acreditam no acidente<tr><td>6<td>Página arrancada</table>
+<ol start="4"><li><b>Cutscene 2:</b> a silhueta do prefeito olhando a casa queimar.</li><li>Embaixo do tapete aparece a entrada de um túnel.</li><li>Tom troca o diário pela planta dos túneis.</li></ol>
+<table><tr><th>Item<th>Onde ou quem dá<th>Para que serve<tr><td>Pá<td>Escritório<td>Cavar o baú na parte 6<tr><td>Diário<td>Escritório<td>Trocar com o Tom<tr><td>Planta dos túneis<td>Tom<td>Puzzle 3</table>
+<h3>O que tu desenha</h3><p>8x8: pá, diário, planta, porta quebrada. 16x16: mesa do prefeito, tapete, entrada do túnel. Para a cutscene: casa pegando fogo e silhueta do prefeito.</p></section>
+
+<section><h2>Parte 5: Túneis</h2><p class="t">Escuro total. Corredores claros de 1 bloquinho de largura, com tudo em volta preto.</p>
+<ol><li>Tu acende a primeira vela. Ela não acaba dentro dos túneis.</li><li><b>Puzzle 3:</b> a planta mostra o caminho certo. Fora dele há buracos, que tiram vida e te levam de volta ao começo da sala.</li><li>Bichos saem do escuro.</li><li>Tu ouve um choro. <b>Cutscene 3:</b> a luz revela a Edith aos poucos.</li><li>Ela conta que a família está no poço e te dá a página que arrancou.</li><li><i>"The new house by the well... is that where you live?"</i> Tu entende que a tua casa fica em cima da deles.</li></ol>
+<table><tr><th>Item<th>Quem dá<th>Para que serve<tr><td>Página arrancada<td>Edith<td>Puzzle 4: os passos a partir do poço</table>
+<h3>O que tu desenha</h3><p>8x8: Edith, buraco, escada, tocha apagada, página. 24x24: rosto da Edith. O escuro e o quadriculado são feitos no código.</p></section>
+
+<section><h2>Parte 6: O poço</h2><p class="t">Noite. Lugares: quintal e fundo do poço.</p>
+<ol><li><b>Puzzle 4:</b> a página diz quantos passos andar a partir do poço. Tu cava com a pá no ponto certo e acha um baú com a chave.</li><li>Tu quebra as tábuas com o machado.</li><li>Tu acende a lanterna com a segunda vela.</li><li><b>Cutscene 4:</b> silêncio. As vozes sobem: <i>"Is the doctor's light on?"</i></li><li>Tu desce pela corda velha do poço. No fundo, a caixa grande se mexe: <i>"Help..."</i></li><li>Tu abre a caixa com a chave.</li></ol>
+<div class="box"><p><b>Cutscene final, sem texto.</b> A câmera se afasta e quatro luzes sobem do poço. A menor para na frente da criança: é o Henry. Ela devolve a espada. As luzes somem no céu, e a criança senta ao lado do poço, com a lanterna acesa. Tela preta: <b>Gardensecrets</b>.</p></div>
+<table><tr><th>Item<th>Onde<th>Para que serve<tr><td>Chave<td>Baú enterrado perto do poço<td>Abrir a caixa</table>
+<h3>O que tu desenha</h3><p>8x8: baú, buraco cavado, lanterna acesa, almas, Henry, criança sentada. 24x24: rosto do Henry. 16x16: poço aberto. 24x16: caixa fechada e aberta. Peças do fundo do poço.</p>
+<h3>Ainda em aberto</h3><ul><li>Quantos passos a página manda dar.</li><li>Qual bicho aparece na floresta e nos túneis.</li><li>Os nomes, que são todos provisórios.</li></ul></section></html>

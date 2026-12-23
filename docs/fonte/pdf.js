@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://'+__dirname+'/fases.html');await p.pdf({path:__dirname+'/../gardensecrets-fases.pdf',preferCSSPageSize:true,printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font-size:8px;width:100%;text-align:center;color:#66655a"><span class="pageNumber"></span></div>'});await b.close()})()
