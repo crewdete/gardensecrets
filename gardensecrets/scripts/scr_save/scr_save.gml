@@ -46,14 +46,6 @@ function save_spawn() {
 	}
 }
 
-/// Este bloquinho do mapa está livre?
-function tile_free(_x, _y) {
-	if (_x < 0 || _y < 0 || _x >= room_width || _y >= MAP_H) {
-		return false;
-	}
-	return collision_point(_x + TILE / 2, _y + TILE / 2, obj_solid, false, true) == noone;
-}
-
 /// Grava o jogo
 function save_write() {
 	var _data = {

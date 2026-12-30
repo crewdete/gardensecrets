@@ -1,7 +1,8 @@
-# Transforma livro.txt em livro.html
+# Transforma livro.txt (ou livro-en.txt, com o argumento "en") em HTML
 use strict; use utf8; binmode STDIN,':utf8'; binmode STDOUT,':utf8';
-print <<'H';
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Garden Secrets</title><style>
+my $en=(shift(@ARGV)//"") eq "en";my $lang=$en?"en":"pt-BR";
+print "<!doctype html><html lang=\"$lang\">";print <<'H';
+<meta charset="utf-8"><title>Garden Secrets</title><style>
 @page{size:148mm 210mm;margin:15mm 18mm 17mm;@bottom-center{content:counter(page);font:8.5pt Georgia;color:#1f1e1b}}
 @page limpa{@bottom-center{content:none}}
 @page capa{margin:0;@bottom-center{content:none}}
@@ -18,8 +19,9 @@ h2{break-before:page;font-weight:normal;font-size:16pt;text-align:center;margin:
 hr{border:0;text-align:center;margin:5mm 0}hr:after{content:"*   *   *";white-space:pre}
 </style><div class="capa"><h1>Garden Secrets</h1></div>
 H
+print "<style>body{line-height:1.37}</style>\n" if $en;
 local $/=''; my(@solo,@q); my $fim=0;
-sub t{my $s=shift;$s=~s/&/&amp;/g;$s=~s/</&lt;/g;$s=~s/\*([^*]+)\*/<i>$1<\/i>/g;$s=~s/\n/ /g;$s}
+sub t{my $s=shift;if($en){$s=~s/(^|[\s(])"/$1\x{201C}/g;$s=~s/"/\x{201D}/g;$s=~s/(^|[\s\x{201C}])'/$1\x{2018}/g;$s=~s/'/\x{2019}/g}$s=~s/&/&amp;/g;$s=~s/</&lt;/g;$s=~s/\*([^*]+)\*/<i>$1<\/i>/g;$s=~s/\n/ /g;$s}
 my @b=map{s/\s+\z//r}<STDIN>;
 for my $i(0..$#b){ $_=$b[$i];
  if(/^\@/){ my @l=map{t(s/^\@//r)}split/\n/; print '<div class="solo">',join('<br>',@l),"</div>\n" }

@@ -6,7 +6,7 @@ if (timer == SAVE_SPARKLE_TIME) {
 
 // O player passou por cima
 if (timer > SAVE_SPARKLE_TIME && !instance_exists(obj_dialogue) && instance_exists(obj_player)) {
-	if (obj_player.x == x && obj_player.y == y && !obj_player.is_halfway()) {
+	if (obj_player.x == x && obj_player.y == y) {
 		global.save_waiting = false;
 		save_write();
 		dialogue_start([line("save", "Game saved.")]);

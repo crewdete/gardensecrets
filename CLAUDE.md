@@ -11,11 +11,13 @@ Onde está cada coisa:
 - `docs/gardensecrets-fases.pdf` é ANTIGO, não usar.
 - Para mudar os PDFs: editar `docs/fonte/dossie.html` ou `docs/fonte/livro.txt` e rodar `bash docs/fonte/gerar-pdfs.sh`.
 
-## Estado atual (29/12/2026)
-- Aplicado no jogo: 12x12, tela 20x10, cores novas, andar com quadro no meio, balão de fala, painel, relógio e save. **O usuário testou com F5 e aprovou tudo.** Depois disso o relógio passou a girar só no sentido horário (testado por mim; falta ele ver).
+## Estado atual (30/12/2026)
+- Aplicado no jogo: 12x12, tela 20x10, cores novas, balão de fala, painel, relógio e save. **O usuário testou com F5 e aprovou.** O relógio agora gira só no sentido horário (falta ele confirmar que viu).
+- Passo 2 (CASA): **testado com F5 e aprovado por ele em 30/12/2026** (programação). Faltam os desenhos dele. `rm_front` (frente, o jogo começa nela), `rm_house`, `rm_garden` (quintal dos fundos). SEM tilesets: cada peça é um objeto com sprite próprio.
 - Livro versão 3: narração do livro antigo (ele prefere esse jeito de contar) + diálogos, pai e bullying da versão nova. Dossiê aprovado, não precisa refazer.
 - Ele está desenhando os sprites. O `spr_save_sparkle` já é dele: NUNCA sobrescrever.
-- Próximo: Passo 2 (CASA). Só começar quando o usuário mandar.
+- Livro também em inglês: `docs/gardensecrets-livro-en.pdf`, fonte `docs/fonte/livro-en.txt`. Mudou um, mudar o outro.
+- Próximo: Passo 3 (MÃE). Só começar quando o usuário mandar.
 - Já combinados e ainda NÃO programados, entram no passo deles: tela de item, bloqueios, barra estilo Undertale, inimigos, escuro do túnel com lampião, troca de tela, cutscenes.
 
 
@@ -44,7 +46,7 @@ O usuário faz o visual e a montagem (front-end):
 Por isso, cada peça precisa funcionar sozinha quando colocada na room. O que muda de uma pra outra (fala, item, destino da porta, o que o NPC quer e dá) deve ser fácil de editar na própria peça, de preferência com as variáveis da instância (Variable Definitions), sem mexer no código.
 
 LIMITES (pedidos pelo usuário, valem sempre):
-- O Claude NUNCA cria arte definitiva nem com cara de acabada: nada de olhinhos, perninhas, textura, galhos etc. Só placeholder geométrico: bola, quadrado ou retângulo liso na cor clara, com letra se precisar identificar. **Exceção, liberada por ele:** a interface simples (coração, moldura, setinha, letras, visor do relógio). Motivo: a arte vem da cabeça do usuário, sem influência da IA. Pode dar ideias e sugestões de arte, mas não fazer.
+- O Claude NUNCA cria arte definitiva: todo sprite final é do usuário. **Mudou em 30/12/2026, a pedido dele:** os placeholders agora são NO TEMA (a cerca parece cerca, o caminho são pedrinhas), simples, em vez de quadrado liso com letra. A interface simples (coração, moldura, setinha, letras, visor do relógio) continua liberada. Pode dar ideias de arte.
 - Compilação: autorizada só com `bash tools/compilar.sh`, que apaga a versão anterior e deixa uma única compilação (em %LOCALAPPDATA%\Temp\gardensecrets-build, fora do repositório). Não compilar em outros lugares nem deixar sobras. O teste jogando é do usuário, com o F5.
 
 
@@ -62,7 +64,8 @@ LIMITES (pedidos pelo usuário, valem sempre):
 1. O usuário salva tudo no GameMaker antes de pedir algo.
 2. O Claude programa um passo pequeno. Enquanto isso, o usuário não mexe no projeto.
 3. O Claude avisa que terminou e diz exatamente o que testar.
-4. O usuário recarrega o projeto no GameMaker, aperta F5 e testa.
+4. **O projeto tem que estar FECHADO no GameMaker (pode ficar na página inicial) enquanto o Claude aplica mudanças.** Depois o usuário abre, aperta F5 e testa. Motivo: em 30/12/2026 ele estava aberto, recarregou só uma parte e, no F5, salvou por cima sem as peças novas. O Claude confere o título da janela do GameMaker antes de copiar.
+   Se ele desenhou algo, salvar antes de fechar.
 5. O usuário diz o que ficou bom, o que ficou ruim, ou copia o erro.
 6. Em TODO passo, o Claude lista TODOS os sprites que o usuário precisa desenhar (nome, tamanho, cor e o que é), sem esquecer nenhum.
 7. Funcionando, ele desenha os sprites, monta o cenário, e a gente vai pro próximo passo.
@@ -82,10 +85,11 @@ Ser honesto: se não conseguiu testar alguma coisa, dizer.
 
 Tamanhos (múltiplos de 12):
 - Player, NPC, item, inimigo, mato, porta: 12x12
-- Tronco caído 36x12, escada 12x24, poço 24x24, caixa da família 36x24, árvore e casa na árvore 48x60, casa 60x48
+- Tronco caído 36x12, escada 12x24, mesa 36x12, cama 12x24, casa vista do quintal 60x36, poço 24x24, caixa da família 36x24, árvore e casa na árvore 48x60, casa 60x48
 - Rosto do balão: 22x22. Disco do relógio: 28x28. Tela de item: 48x48 (sugestão).
 - Coisa grande é UM sprite só. Árvore: tronco e copa no mesmo desenho; o código cuida da colisão e da profundidade. Exceção: a porta é separada da casa.
-- Chão, parede e cerca são peças de 12x12 que se repetem. O Claude transforma em tileset e o usuário pinta o cenário.
+- Chão, parede, cerca, mato, graminha e caminho são peças de 12x12 que se repetem, cada uma com seu sprite e seu objeto (nada de folha de tiles com peça vazia). O usuário arrasta pra room, ou segura Alt e clica pra pintar várias.
+- Pouca variação, consistente, como jogo de Game Boy: um desenho só de cada coisa. Graminha e mato têm animaçãozinha (2 quadros, ele pode pôr mais).
 
 Regras dos sprites:
 - Origem em Top Left (o disco do relógio é no centro).
@@ -94,6 +98,7 @@ Regras dos sprites:
 - Colisão é com o Claude. Na árvore, só o tronco bloqueia.
 
 Já existem com provisório: spr_player_right/left/up/down, spr_face_boy, spr_sword, spr_axe, spr_stick, spr_clock_disc, spr_save, spr_save_sparkle, spr_face_save. Do Claude: spr_heart, spr_dialogue_arrow, spr_clock_frame, spr_font. Só teste: spr_wall, spr_test_npc, spr_face_test_npc.
+Passo 2 (provisórios no tema): spr_house, spr_house_back, spr_door, spr_window, spr_table, spr_table_dinner, spr_bed, spr_floor, spr_wall_top, spr_wall_side, spr_grass, spr_bush, spr_fence, spr_path.
 Lista completa do que falta: dossiê, arquivo 16.
 
 
@@ -122,7 +127,7 @@ Imagens de referência (o usuário já mandou no chat; são de funcionamento e c
 ## 7. MECÂNICAS
 Os números ficam no script `scr_config`.
 
-**Movimento.** WASD. 1 bloquinho a cada 11 quadros. Nos primeiros 5, ele aparece no meio dos dois bloquinhos, só de desenho: x e y já estão no bloquinho novo, e é impossível parar no meio. 4 sprites de 1 quadro. Parado, continua olhando pra última direção.
+**Movimento.** WASD. De 1 em 1 bloquinho, a cada 11 quadros, SEM quadro no meio. 4 sprites de 1 quadro. Parado, continua olhando pra última direção. Conversando, não anda até o último balão fechar.
 
 **Espaço.** Conversa, interage, usa o item escolhido e avança a fala.
 
@@ -132,6 +137,14 @@ Os números ficam no script `scr_config`.
 
 **Relógio.** Redondo, como o do Minecraft: disco metade sol, metade noite, com um visor fixo que tampa a parte de baixo. Anda pelo PROGRESSO (`day_advance`), não em tempo real. **Gira só no sentido horário, nunca volta:** pra chegar na manhã seguinte, completa a volta.
 
+**Ambientes** (`scr_room`). `obj_door` é sólida, com um sprite só (fechada), e tem a variável `target_room`. O player fica na frente, empurra, e é CORTE SECO (sem escurecer): ele aparece do lado da porta de lá que leva de volta, na mesma direção. Bloqueia quem é filho de `obj_solid`.
+- Frente (`rm_front`): estrada de pedras embaixo, mato inquebrável nos lados, cerca em cima. Não dá pra ir além da casa.
+- Casa: 11 bloquinhos por dentro. Embaixo, porta da frente no meio e uma janela de cada lado, como na fachada. Em cima, alinhadas com elas: janela na esquerda e porta dos fundos na direita (ele vê o poço pela janela, diário 3).
+- **Nada se mistura:** o chão (filhos de `obj_ground`: graminha, pedras, piso) some enquanto tem algo em cima (player, móvel, casa, save) e volta quando sai. É a estética que ele quer: crua, sem polimento. O mato cortado (Passo 6) também será filho de `obj_ground`, e o jogo tem que lembrar que foi cortado.
+- Quintal (`rm_garden`): a casa aparece embaixo, só o telhado (`obj_house_back`), com a porta em cima, um pouco pra direita. Poço, árvores e casa na árvore entram aqui.
+
+**Mesa** (`obj_table`). Variável `dinner`: desligada = `spr_table` (sem pratos, de manhã); ligada = `spr_table_dinner` (jantar servido, no fim do dia). FALTA programar, junto com a cena do jantar: ao interagir, menino e mãe ficam um em cada ponta, de frente, e o player trava até o jantar acabar. No jantar 2 a história pede só 1 prato (a mãe não come): perguntar.
+
 **Save.** UM por dia, com o relógio na metade. Brilhinho, depois ícone, a 3 bloquinhos do player (contados andando), em chão livre onde dá pra chegar. Se não couber, 2, depois 1. Passou por cima: grava e mostra "Game saved.". Trocou de tela sem pegar: aparece de novo perto dele. Abrir o jogo a partir do save entra junto com o menu.
 
 **Balão de fala** (`scr_dialogue`, `dialogue_start([line("quem", "texto", treme)])`):
@@ -139,9 +152,9 @@ Os números ficam no script `scr_config`.
 - Um personagem por balão. Menino na esquerda, os outros na direita. Rosto embaixo.
 - 17 letras por segundo. Balão de "..." = hesitação, 1 ponto a cada 0,22 s.
 - Setinha pula 1 pixel, e a moldura some no espaço dela.
-- Tremor leve do balão e do cenário em momentos de emoção.
+- Tremor BEM leve do balão e do cenário em momentos de emoção: até 2 pixels do monitor (`SHAKE_SIZE`), não do jogo. O painel não treme.
 - Player na parte de cima da tela: o balão vai pra baixo.
-- Diários e matérias: nome no lugar do rosto. Diário do menino: tela toda escura.
+- Diários e matérias: nome no lugar do rosto. Diário do menino: tela toda escura, sem painel, caixa bem grande (8 linhas de 25 letras). Diário do prefeito: balão normal, porque é na gameplay.
 - Letras: sprite `spr_font`, desenhado pelo Claude no estilo do Woodland (a licença da fonte original não foi confirmada).
 - Todo o texto do jogo é em INGLÊS, com algumas palavras de época, sem exagero.
 
@@ -151,7 +164,7 @@ Os números ficam no script `scr_config`.
 
 **Barra estilo Undertale.** Risco que vai e volta, apertar espaço no meio. Só na porta do escritório, no lugar da Edith e nas tábuas do poço. Errou, tenta de novo.
 
-**Mato que quebra.** Com a espada. 50% de chance de soltar um coração. Desenho diferente do mato fechado.
+**Mato.** `obj_bush` quebra com a espada (Passo 6), 50% de chance de soltar um coração. `obj_bush_hard` nunca quebra, é pras bordas. Os dois usam o MESMO sprite, `spr_bush`, por decisão dele.
 
 **Inimigos.** Ratos da Rosa e criaturas nos túneis, fáceis. Andam numa área de 6x6. Perseguem quem entra, desistem quando sai.
 
@@ -171,7 +184,7 @@ Os números ficam no script `scr_config`.
 ## 10. PLANO DA PARTE 1
 Um passo por vez. Só passar pro próximo quando o usuário disser que o atual funciona.
 1. ANDAR e sistemas (fala, painel, relógio, save): feito e aprovado.
-2. CASA: entrar e sair pela porta, troca de ambiente. Ele desenha casa, porta, piso e paredes de dentro.
+2. CASA: frente, casa e quintal dos fundos, portas, troca de ambiente. Feito e aprovado, faltam os desenhos dele.
 3. MÃE: a mãe e as primeiras falas. Ele desenha a mãe e o rosto dela.
 4. QUINTAL: poço, lanterna, colisão das árvores, troca de tela.
 5. STICKS: coleta, tela de item, bloqueio e conserto da escada.
@@ -203,5 +216,5 @@ A lore carrega o jogo. O objetivo é uma história simples, com coração, que f
 
 ## 14. PLACAR: O QUE ELE APROVOU E O QUE NÃO QUER
 **Aprovado:** tudo que está nas seções 5 e 7; a outra criança do médico ser uma menina menor que o Henry; a narração do primeiro livro; "..." nas pausas, no jogo e no livro; falas de bloqueio; Edith no poço no final; praticamente todos os diálogos do livro no jogo; a conversa de anotar os passos (fim do dia 3); quem esqueceu volta na Edith; bullying contado como segredo pra mãe, que já sabia pela escola.
-**Não quer:** azul, verde ou âmbar; narrador no jogo; relógio de tira; relógio girando pra trás; mais de um save por dia; reacender a vela no fogão dentro do jogo; ratos vindos do buraco do menino ou atacando as abelhas; bullying na cena do buraco; Tom com a cadeira no jogo; o jogo repetir os passos no poço; diálogo inteiro repetido; balão grande; arte feita pelo Claude além da interface; mudança grande sem ele confirmar; livro com cara de robô ou de IA. Ver também a seção 8 do rascunho.
+**Não quer:** escurecer ao passar pela porta; ver o chão através dos sprites; andar com quadro no meio; tremor forte; peça vazia e muita variação de peças; azul, verde ou âmbar; narrador no jogo; relógio de tira; relógio girando pra trás; mais de um save por dia; reacender a vela no fogão dentro do jogo; ratos vindos do buraco do menino ou atacando as abelhas; bullying na cena do buraco; Tom com a cadeira no jogo; o jogo repetir os passos no poço; diálogo inteiro repetido; balão grande; arte feita pelo Claude além da interface; mudança grande sem ele confirmar; livro com cara de robô ou de IA. Ver também a seção 8 do rascunho.
 **Era só exemplo dele:** "and finally", "vai comer / yes mom", estrela do save.

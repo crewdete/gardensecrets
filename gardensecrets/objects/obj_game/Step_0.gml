@@ -1,10 +1,10 @@
 timer++;
 
-// Tremor leve, só enquanto a fala pede
+// Tremor bem de leve, só enquanto a fala pede
 if (instance_exists(obj_dialogue) && obj_dialogue.shaking) {
 	if (timer mod SHAKE_TIME == 0) {
-		shake_x = irandom_range(-1, 1);
-		shake_y = irandom_range(-1, 1);
+		shake_x = irandom_range(-SHAKE_SIZE, SHAKE_SIZE);
+		shake_y = irandom_range(-SHAKE_SIZE, SHAKE_SIZE);
 	}
 } else {
 	shake_x = 0;

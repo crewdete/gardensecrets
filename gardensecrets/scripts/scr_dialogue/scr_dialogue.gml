@@ -20,14 +20,14 @@ function line(_who, _text, _shake = false) {
 /// Quem pode falar. O menino fica na esquerda, os outros na direita.
 ///   face  = sprite de 22x22
 ///   name  = em vez do rosto, mostra um nome (diários e matérias)
-///   dark  = tela toda escura
+///   diary = diário do menino: tela toda escura e caixa bem grande
 ///   small = caixinha pequena, de 1 linha
 function speaker_get(_who) {
 	switch (_who) {
 		case "boy":      return { face: spr_face_boy, left: true };
 		case "test_npc": return { face: spr_face_test_npc };
 		case "save":     return { face: spr_face_save, small: true };
-		case "my_diary": return { name: "My Diary", left: true, dark: true };
+		case "my_diary": return { name: "My Diary", left: true, diary: true };
 	}
 	return { name: _who };
 }
@@ -43,25 +43,26 @@ function dialogue_start(_lines, _on_end = undefined) {
 	keyboard_clear(vk_space); // o mesmo aperto não pula a primeira fala
 }
 
-/// Quebra o texto em balões de 2 linhas, sem cortar palavra
-function dialogue_wrap(_text) {
+/// Quebra o texto em balões, sem cortar palavra.
+/// _cols = letras por linha, _lines = linhas por balão
+function dialogue_wrap(_text, _cols = TEXT_LINE, _lines = 2) {
 	var _words = string_split(_text, " ", true);
 	var _rows = [];
 	var _row = "";
 	for (var i = 0; i < array_length(_words); i++) {
 		var _word = _words[i];
 		// Palavra maior que a linha inteira: não tem jeito, corta
-		while (string_length(_word) > TEXT_LINE) {
+		while (string_length(_word) > _cols) {
 			if (_row != "") {
 				array_push(_rows, _row);
 				_row = "";
 			}
-			array_push(_rows, string_copy(_word, 1, TEXT_LINE));
-			_word = string_delete(_word, 1, TEXT_LINE);
+			array_push(_rows, string_copy(_word, 1, _cols));
+			_word = string_delete(_word, 1, _cols);
 		}
 		if (_row == "") {
 			_row = _word;
-		} else if (string_length(_row) + 1 + string_length(_word) <= TEXT_LINE) {
+		} else if (string_length(_row) + 1 + string_length(_word) <= _cols) {
 			_row += " " + _word;
 		} else {
 			array_push(_rows, _row);
@@ -71,8 +72,12 @@ function dialogue_wrap(_text) {
 	array_push(_rows, _row);
 
 	var _pages = [];
-	for (var i = 0; i < array_length(_rows); i += 2) {
-		array_push(_pages, [_rows[i], (i + 1 < array_length(_rows)) ? _rows[i + 1] : ""]);
+	for (var i = 0; i < array_length(_rows); i += _lines) {
+		var _page = [];
+		for (var k = i; k < min(i + _lines, array_length(_rows)); k++) {
+			array_push(_page, _rows[k]);
+		}
+		array_push(_pages, _page);
 	}
 	return _pages;
 }

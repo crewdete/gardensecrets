@@ -12,7 +12,8 @@ open = function(_lines) {
 	for (var i = 0; i < array_length(_lines); i++) {
 		var _line = _lines[i];
 		var _speaker = speaker_get(_line.who);
-		var _texts = dialogue_wrap(_line.text);
+		var _diary = _speaker[$ "diary"] ?? false;
+		var _texts = _diary ? dialogue_wrap(_line.text, DIARY_LINE, DIARY_ROWS) : dialogue_wrap(_line.text);
 		for (var k = 0; k < array_length(_texts); k++) {
 			array_push(pages, {
 				speaker: _speaker,
@@ -28,5 +29,10 @@ open = function(_lines) {
 }
 
 page_length = function() {
-	return string_length(pages[page].rows[0]) + string_length(pages[page].rows[1]);
+	var _total = 0;
+	var _rows = pages[page].rows;
+	for (var i = 0; i < array_length(_rows); i++) {
+		_total += string_length(_rows[i]);
+	}
+	return _total;
 }

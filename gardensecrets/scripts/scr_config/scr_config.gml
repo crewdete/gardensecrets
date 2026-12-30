@@ -19,14 +19,16 @@
 
 // --- Player ---
 #macro MOVE_TIME 11        // quanto demora pra andar 1 bloquinho
-#macro MOVE_HALF_TIME 5    // quanto desse tempo ele aparece no meio dos dois bloquinhos
 
 // --- Falas ---
 #macro TEXT_SPEED 17       // letras por segundo
 #macro DOT_TIME 13         // no balão de "...", quanto demora cada ponto
 #macro TEXT_LINE 18        // letras por linha
 #macro ARROW_TIME 24       // de quanto em quanto tempo a setinha pula
-#macro SHAKE_TIME 4        // de quanto em quanto tempo o tremor muda (é sempre de 1 pixel)
+#macro SHAKE_TIME 7        // de quanto em quanto tempo o tremor muda
+#macro SHAKE_SIZE 2        // força do tremor, em pixels do MONITOR (1 pixel do jogo = 5 do monitor)
+#macro DIARY_LINE 25       // no diário do menino: letras por linha
+#macro DIARY_ROWS 8        // e linhas por página
 
 // --- Vida e itens ---
 #macro START_HP 6          // corações no começo

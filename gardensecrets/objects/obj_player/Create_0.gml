@@ -27,22 +27,27 @@ x = round(x / TILE) * TILE;
 y = round(y / TILE) * TILE;
 sprite_index = dir_sprite[facing];
 
+// Entrou segurando uma tecla: continua andando
+for (var i = 0; i < 4; i++) {
+	if (keyboard_check(dir_key[i])) {
+		hold_dir = i;
+	}
+}
+
 // Vira pra direção e anda 1 bloquinho, se der.
-// x e y já vão pro bloquinho novo: o quadro do meio é só desenho.
+// Porta é sólida: ele fica do lado de fora, e empurrar ela troca de ambiente.
 walk = function(_dir) {
 	facing = _dir;
 	sprite_index = dir_sprite[_dir];
 
 	var _x = x + dir_x[_dir] * TILE;
 	var _y = y + dir_y[_dir] * TILE;
-	if (tile_free(_x, _y)) {
+	var _door = door_at(_x, _y);
+	if (_door != noone) {
+		room_change(_door.target_room);
+	} else if (tile_free(_x, _y)) {
 		x = _x;
 		y = _y;
 		move_timer = MOVE_TIME;
 	}
-}
-
-// Está no quadro do meio dos dois bloquinhos?
-is_halfway = function() {
-	return move_timer > MOVE_TIME - MOVE_HALF_TIME;
 }

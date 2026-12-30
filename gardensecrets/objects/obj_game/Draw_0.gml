@@ -1,6 +1,6 @@
-// PAINEL (não treme: acompanha a câmera)
-var _x = shake_x;
-var _y = shake_y + MAP_H;
+// PAINEL
+var _x = 0;
+var _y = MAP_H;
 
 draw_box(_x - 1, _y, GAME_W + 2, GAME_H - MAP_H + 1, COLOR_DARK);
 draw_box(_x - 1, _y, GAME_W + 2, 1, COLOR_LIGHT);

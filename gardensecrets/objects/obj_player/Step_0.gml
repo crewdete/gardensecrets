@@ -2,7 +2,12 @@ if (move_timer > 0) {
 	move_timer--;
 }
 
-// Conversando, ele termina o passo e para
+// Trocando de ambiente, ele espera
+if (room_changing()) {
+	exit;
+}
+
+// Conversando, ele fica parado até o último balão fechar
 if (instance_exists(obj_dialogue)) {
 	hold_dir = -1;
 	next_dir = -1;
@@ -37,7 +42,7 @@ if (move_timer == 0) {
 }
 
 // Espaço: conversa com quem estiver na frente
-if (move_timer == 0 && keyboard_check_pressed(vk_space)) {
+if (move_timer == 0 && !room_changing() && keyboard_check_pressed(vk_space)) {
 	var _front = collision_point(x + dir_x[facing] * TILE + TILE / 2, y + dir_y[facing] * TILE + TILE / 2, obj_npc, false, true);
 	if (_front != noone) {
 		_front.talk();
