@@ -1,0 +1,235 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Garden Secrets: dossiê do caso</title><style>
+@page{size:A4;margin:12mm 15mm 14mm;@bottom-left{content:"GARDEN SECRETS / CASO 1824";font:7.5pt "Courier New";color:#1f1e1b}@bottom-right{content:"FOLHA " counter(page);font:7.5pt "Courier New";color:#1f1e1b}}
+@page capa{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}body{font:8.9pt/1.31 "Courier New",monospace;color:#1f1e1b;margin:0;-webkit-print-color-adjust:exact}
+.capa{page:capa;height:296.8mm;background:#d2d0c7;padding:24mm 22mm;position:relative}
+.capa .aba{position:absolute;top:0;left:22mm;background:#1f1e1b;color:#d2d0c7;padding:5mm 7mm 3mm;font-weight:bold}
+.capa h1{font-size:35pt;margin:42mm 0 3mm;letter-spacing:-1px}.capa dl{border-top:2px solid;border-bottom:2px solid;padding:5mm 0;margin:12mm 0;display:grid;grid-template-columns:44mm 1fr;gap:2.5mm}
+.capa dt{font-weight:bold}.capa dd{margin:0}.carimbo{display:inline-block;border:3px solid;padding:2mm 5mm;font-weight:bold;font-size:16pt;transform:rotate(-5deg);letter-spacing:2px}
+section{break-before:page}h2{background:#1f1e1b;color:#fff;font-size:14pt;margin:0 0 4mm;padding:2mm 4mm}h2 small{float:right;font-size:8.5pt;font-weight:normal;padding-top:1.4mm}
+h3{font-size:10.4pt;margin:3mm 0 1mm;border-bottom:1px solid;break-after:avoid}h4{margin:2.2mm 0 .8mm;font-size:9.6pt;break-after:avoid}
+p{margin:0 0 2.2mm}ul,ol{margin:0 0 2.5mm;padding-left:6mm}li{margin-bottom:.5mm}
+table{border-collapse:collapse;width:100%;font-size:8pt;line-height:1.22;margin:1mm 0 2.6mm}th{background:#d9d4ca;text-align:left}td,th{border:1px solid #8b8272;padding:.9mm 1.6mm;vertical-align:top}tr{break-inside:avoid}thead{display:table-header-group}
+.f{border:1.5px solid;padding:3mm 4mm;margin:0 0 4mm;break-inside:avoid}.f h3{margin-top:0}.f table{margin-bottom:0}.f td:first-child{width:30mm;font-weight:bold;background:#f0ede6}
+.q{background:#f0ede6;border-left:4px solid #1f1e1b;padding:2.5mm 4mm;margin:0 0 3mm;break-inside:avoid}.q b{font-weight:bold}.q p:last-child{margin:0}
+.ab{background:#1f1e1b;color:#fff;padding:0 1.5mm;font-size:8pt;white-space:nowrap}.pq{font-size:8.3pt}
+.cad{display:flex;flex-wrap:wrap;align-items:center;gap:1.4mm;margin:0 0 2mm;font-size:8.4pt;break-inside:avoid}.cad b{border:1.5px solid;padding:1.2mm 2mm;background:#f0ede6}.cad i{font-style:normal}
+.tela{border:2px solid #1f1e1b;width:150mm;margin:2mm 0 1mm;position:relative;background:#d2d0c7;height:90mm;font-size:8pt}.tela div{position:absolute}.pain{left:0;right:0;bottom:0;height:12mm;background:#1f1e1b;color:#d2d0c7}.pain span{position:absolute;top:3.6mm}
+.dx{background:#1f1e1b;color:#d2d0c7;border:1.2mm double #d2d0c7;outline:1mm solid #1f1e1b;padding:2.5mm}
+.cor{display:inline-block;width:9mm;height:4mm;border:1px solid #1f1e1b;vertical-align:-0.6mm}
+</style>
+<div class="capa"><div class="aba">CASO Nº 1824</div><h1>GARDEN SECRETS</h1><p>Dossiê técnico do jogo. História, personagens, missões, cenários, itens, telas e regras.</p>
+<dl><dt>Ocorrência</dt><dd>Incêndio na casa do médico, 1824. Quatro desaparecidos.</dd><dt>Reaberto em</dt><dd>1864, por um menino de 10 anos</dd><dt>Gênero</dt><dd>Aventura e mistério, vista de cima, 1-bit, para PC</dd><dt>Duração</dt><dd>4 dias de jogo, cerca de 60 minutos (estimativa)</dd><dt>Versão</dt><dd>2, com as mudanças aprovadas em 29/12/2026. O nome do jogo ainda pode mudar.</dd></dl>
+<div class="carimbo">CONTÉM SPOILERS</div>
+<p style="position:absolute;bottom:22mm;left:22mm;right:22mm">Documento de ficção. Falas em inglês são a primeira versão, para o autor reescrever.</p></div>
+
+<section><h2>ÍNDICE<small>ARQUIVO 00</small></h2>
+<table><tr><th style="width:22mm">Arquivo<th>Conteúdo<tr><td>01<td>O caso em uma página<tr><td>02<td>Linha do tempo: 1824 a 1864<tr><td>03<td>Ficha do protagonista: pobreza, bullying, o pai, o diário<tr><td>04<td>Ficha da mãe e a tradição do jantar<tr><td>05<td>Fichas de quem mora na floresta e na cidade<tr><td>06<td>Fichas das vítimas e do culpado<tr><td>07<td>Os 4 dias, passo a passo<tr><td>08<td>Missões e o mapa das idas e voltas<tr><td>09<td>Itens<tr><td>10<td>Textos encontrados: diários, matérias e papéis<tr><td>11<td>Puzzles<tr><td>12<td>Cenários<tr><td>13<td>Mecânicas<tr><td>14<td>Telas: painel, relógio e caixa de diálogo<tr><td>15<td>Cutscenes<tr><td>16<td>Lista de sprites<tr><td>17<td>Plano de desenvolvimento e o que está em aberto</table>
+<div class="q"><p><b>Como ler:</b> a etiqueta <span class="ab">EM ABERTO</span> marca o que ainda não foi decidido. <span class="ab">PROPOSTA</span> marca detalhe sugerido que ainda precisa da tua confirmação.</p><p><b>Jogo e livro:</b> este dossiê é do jogo. O livro conta a mesma história com mais detalhes, e pode ser diferente. As falas completas estão em <b>docs/roteiro-jogo.md</b>, que funciona como roteiro de filme: tu revisa cada cena na hora de fazer ela.</p></div></section>
+
+<section><h2>O CASO EM UMA PÁGINA<small>ARQUIVO 01</small></h2>
+<p>Em 1864, um menino pobre de 10 anos se muda com a mãe para uma casa barata demais, com um poço tapado e uma floresta no quintal. Debaixo daquela casa estão as pedras queimadas de outra.</p>
+<p>Quarenta anos antes, o prefeito, que invejava o médico da cidade e devia muito dinheiro a ele, matou a família inteira. Trancou os quatro numa caixa, jogou no poço e queimou a casa para parecer acidente. Cada morador ficou com um pedaço da verdade. Todos tentaram contar. Ninguém ouviu.</p>
+<p>O menino sabe o que é isso. Na escola antiga, trancaram ele numa sala, ele pediu ajuda, e ninguém veio.</p>
+<h3>O coração do jogo</h3>
+<div class="q"><p><b>Primeira página do diário, na abertura:</b><br>"I asked for help. No one listened."</p><p><b>Última página do diário, no final:</b><br>"Someone asked for help. I listened."</p></div>
+<table><tr><th>Quem<th>O que pediu ou contou<th>Quem ouviu<tr><td>Protagonista, no passado<td>Gritou por ajuda, trancado na escola<td>Ninguém<tr><td>Walter, no passado<td>"I told them. No one listened."<td>Ninguém acreditou. Agora, o menino<tr><td>Rosa, há 40 anos<td>Contou que a lanterna apagou antes do fogo<td>Ninguém. Agora, o menino<tr><td>Tom, há anos<td>Escreveu 4 matérias<td>Nenhuma foi publicada. Agora, o menino<tr><td>Edith, no presente<td>"Help? Can somebody listen to me?"<td>O menino<tr><td>A família, no poço<td>"Help... Can somebody listen to us?"<td>O menino</table>
+<h3>Regras da história</h3><ul><li>Tudo tem um porquê. Se um objeto está ali, alguém deixou, e isso conta alguma coisa.</li><li>O diálogo vale tanto quanto a gameplay.</li><li>Não tem narrador. A história chega pelas falas, pelas anotações e pelo diário no fim do dia.</li><li>Missões trançadas: ir, voltar, lembrar "isso aqui é do cara".</li><li>Melhor curto e profundo do que longo com encheção de linguiça.</li></ul></section>
+
+<section><h2>LINHA DO TEMPO<small>ARQUIVO 02</small></h2>
+<table><tr><th style="width:36mm">Quando<th>O que aconteceu<th style="width:44mm">Quem sabe
+<tr><td>Muito antes<td>Os antigos cavam túneis para se esconder dos lobos. Depois, são abandonados<td>Prefeito, Edith
+<tr><td>Antes de 1824<td>O médico atende todo mundo. Acende a lanterna do poço para avisar que está em casa. A cidade adora ele<td>Todos
+<tr><td>Antes de 1824<td>O prefeito tem inveja e deve muito dinheiro ao médico<td>O diário do prefeito
+<tr><td>1824, 3 dias antes<td>O prefeito encomenda ao Walter uma caixa para 4 pessoas<td>Walter
+<tr><td>1824, na noite<td>O prefeito mata a família. <b>A lanterna apaga</b><td>Rosa viu apagar
+<tr><td>1824, na noite<td>Tranca os quatro na caixa e joga no poço<td>Edith
+<tr><td>1824, na noite<td><b>Depois</b>, queima a casa<td>Todos viram o fogo
+<tr><td>Manhã seguinte<td>O poço é tapado. Os corpos nunca são achados<td>Tom descobriu
+<tr><td>1824, depois<td>Walter conta da caixa. É chamado de doido e exilado na floresta<td>Walter
+<tr><td>1824, depois<td>Edith lê o diário, arranca a última página, rouba a chave da caixa, enterra perto do poço e se esconde nos túneis. Todos acham que ela morreu<td>Edith
+<tr><td>Anos depois<td>O prefeito morre velho e respeitado<td>Todos
+<tr><td>Anos depois<td>Rosa ouve um barulho na terra e começa a deixar biscoitos. Edith pega a pedra de amolar do Walter para afiar a pá<td>Cada um sabe a sua parte
+<tr><td>Anos depois<td>Tom escreve 4 matérias sobre o incêndio. Nenhuma é publicada. Walter bate na porta dele, e Tom não ouve<td>Tom, Walter
+<tr><td>Antes de 1864<td>Constroem uma casa nova em cima da queimada. Ninguém quer comprar<td>A mãe
+<tr><td>1864, na outra cidade<td>O pai morre na guerra. O menino é trancado numa biblioteca abandonada da escola. A escola manda uma carta para a mãe<td>O menino. A mãe sabe e não conta
+<tr><td>1864, dias antes<td>A saída da Edith desaba, e a pá dela quebra. Os biscoitos param de sumir<td>Rosa percebe
+<tr><td><b>1864, dia 1</b><td><b>O menino e a mãe chegam</b><td></table></section>
+
+<section><h2>O PROTAGONISTA<small>ARQUIVO 03</small></h2>
+<div class="f"><h3>Ficha</h3><table><tr><td>Nome<td><span class="ab">EM ABERTO</span> Nas falas, aparece como Boy<tr><td>Idade<td>Uns 10 anos<tr><td>Mora<td>Na casa nova, com a mãe<tr><td>Personalidade<td>Medroso e curioso. Finge coragem e faz piada quando está com medo<tr><td>Medos<td>Escuro, lugar fechado, porta que bate, ninguém vir<tr><td>Quer<td>Ser ouvido. Ter um amigo<tr><td>Arco<td>Começa sem ter sido ouvido. Termina sendo quem ouve</table></div>
+<h3>O bullying</h3><p>Na cidade antiga, trancaram ele numa biblioteca velha e abandonada da escola. Ele pediu ajuda. Ninguém escutou. É o motivo da mudança. <b>Nunca aparece no jogo.</b> Primeiro ele só trava na porta da biblioteca do Tom, sem explicar. No jantar 2, conta para a mãe como um segredo, e ela revela que já sabia: a escola tinha avisado.</p>
+<h3>A pobreza</h3><p>Nunca é explicada em voz alta. Aparece assim:</p><ul><li>a casa barata que ninguém quis;</li><li>a comida simples do jantar, sempre a mesma;</li><li>a mãe que diz "I'm not hungry" e não come;</li><li>o menino que não pega a jarra porque "não é dele".</li></ul>
+<h3>O pai</h3><p>Morreu na guerra. O menino sabe, e a mãe não fala no assunto. No jogo isso é sutil: aparece como saudade, no primeiro diário, junto com o que ficou na outra casa.</p>
+<h3>O diário</h3><p>Tela toda escura, sem painel, só o balão de fala e o nome <b>My Diary</b>. Tem uma página nova no fim dos dias 1, 2 e 3, além da primeira e da última. É onde ele diz o que não diz para ninguém. Textos no arquivo 10.</p>
+<h3>Ligação com o Henry</h3><p>Os dois têm a mesma idade e brincaram no mesmo quintal, com 40 anos de distância. O menino conhece o Henry pelas coisas que ele deixou. É o primeiro amigo dele.</p></section>
+
+<section><h2>A MÃE E O JANTAR<small>ARQUIVO 04</small></h2>
+<div class="f"><h3>Ficha</h3><table><tr><td>Nome<td><span class="ab">EM ABERTO</span> Aparece como Mom<tr><td>Quer<td>Proteger o filho, inclusive da verdade<tr><td>Esconde<td>Que o dinheiro acabou. Que o pai morreu. Que ela sabe do bullying<tr><td>Culpa<td>Soube pela carta da escola e ficou esperando ele contar<tr><td>Sabe<td>Que ali morava um médico, que há uma biblioteca a oeste e que acharam pedras queimadas embaixo da casa<tr><td>No final<td>Não aparece na cena final</table></div>
+<h3>A tradição do jantar</h3><p>Toda noite, os dois jantam juntos. É simples e nunca falha. O jantar fecha o dia, dá uma pista e mostra o que os dois não conseguem dizer. Depois: diário, dormir, dia seguinte. No dia 4 não há jantar: é a primeira noite em que ele não volta. A conversa da manhã responde ao jantar 2.</p>
+<h4>Jantar 1: a pobreza e a família</h4><div class="q"><p>Mom: I know it's not much.<br>Mom: It was your grandma's favorite.<br>Boy: Grandma liked this?<br>Mom: She had a big heart. And no teeth.<br>Mom: I read that a family lived here once. A doctor.<br>Boy: What happened to them?<br>Mom: There's a library west of here. Maybe they know.<br>Mom: Now eat. It's getting cold.<br>Boy: It was already cold.</p></div>
+<h4>Jantar 2: o segredo</h4><div class="q"><p>Mom: You went to a library? Alone?<br>Boy: It had windows.<br>Mom: ...<br>Boy: Mom? Can I tell you a secret?<br>Boy: At my old school, some boys locked me in a room. I asked for help. No one came.<br>Mom: ...<br>Mom: I know. The school wrote to me.<br>Boy: You knew?<br>Mom: I should have told you. I'm so sorry.<br>Boy: ...<br>Boy: You're not eating.<br>Mom: I'm not hungry.</p></div>
+<h4>Jantar 3: a casa e a coragem</h4><div class="q"><p>Boy: Why was this house so cheap?<br>Mom: They found burned stones under the floor.<br>Boy: And you bought it anyway?<br>Mom: It was the only door that opened.<br>Boy: If someone needs help, but it's scary...<br>Mom: Then they're scared too.</p></div>
+<h4>Manhã do dia 4</h4><div class="q"><p>Boy: Mom? If I need you, will you hear me?<br>Mom: I always hear you.</p></div></section>
+
+<section><h2>MORADORES<small>ARQUIVO 05</small></h2>
+<div class="f"><h3>Walter, lenhador</h3><table><tr><td>Mora<td>Cabana na floresta, exilado<tr><td>Passado<td>Fazia móveis. Fez a caixa para 4 pessoas, 3 dias antes do incêndio. Contou, foi chamado de doido<tr><td>Não sabe<td>Para que a caixa serviu<tr><td>Jeito<td>Seco, desconfiado, engraçado sem querer<tr><td>Precisa<td>Da pedra de amolar. O machado está cego<tr><td>Dá<td>Machado, depois de partir um tronco com um golpe só<tr><td>Conta<td>A caixa para 4 pessoas. O caminho dos tocos, que ele mesmo cortou. Fala da Rosa, e o menino pergunta quem é ela<tr><td>No final<td>Vai até o poço<tr><td>Falas<td>"Things go missing out here. Always at night."<br>"She keeps the bees."<br>"They heard every word. They just didn't believe me."</table></div>
+<div class="f"><h3>Rosa, apicultora</h3><table><tr><td>Mora<td>Casa com colmeias, no fim dos tocos<tr><td>Passado<td>Viu a lanterna apagar antes do fogo. Contou, e ninguém ligou<tr><td>Segredo<td>Deixa biscoitos de mel onde ouve um barulho. Faz uns dias que ninguém pega, e ela está preocupada<tr><td>Não sabe<td>Que é uma pessoa<tr><td>Precisa<td>Dia 1: a jarra. Dia 3: ajuda com os ratos de esgoto, que infernizam ela há tempos. Eles atacam a Rosa, não as abelhas<tr><td>Dá<td>Dia 1: biscoitos. Dia 3: um lampião com uma vela só, já acesa e curta<tr><td>Conta<td>Os passos até o barulho. A lanterna que apagou antes<tr><td>No final<td>Vai até o poço<tr><td>Falas<td>"Maybe they went bad. Maybe it got tired of them."<br>"For whatever it takes, my angel."</table></div>
+<div class="f"><h3>Tom, pesquisador</h3><table><tr><td>Fica<td>Na biblioteca, a oeste da casa<tr><td>Passado<td>Escreveu 4 matérias sobre o incêndio. Nenhuma publicada. Um dia, Walter bateu na porta com a história da caixa, e ele não abriu<tr><td>Função<td>Só informação e lore. Não troca itens<tr><td>Precisa<td>Dos óculos. Diz onde perdeu: tropeçou numa árvore caída<tr><td>Condição<td>Com os óculos, mostra a biblioteca e conta o que sabe<tr><td>Mostra<td>As 4 prateleiras, o quadro e a porta do escritório. Conta que o prefeito já morreu<tr><td>Ligação<td>No dia 3, dá para ver ele na cabana, ouvindo o Walter<tr><td>No final<td>Vai até o poço<tr><td>Falas<td>"Find my spectacles, and I'll show you the library. I'll tell you all I know."<br>"I didn't open it."</table></div>
+<div class="f"><h3>Edith, ex-esposa do prefeito</h3><table><tr><td>Mora<td>Nos túneis. Todos acham que ela morreu<tr><td>Passado<td>Leu o diário, arrancou a última página, roubou e enterrou a chave<tr><td>Aparece antes<td>O prefeito cita ela no diário, antes de a gente saber quem é a voz<tr><td>Por que ficou<td>Primeiro, por medo do marido. Ele morreu, e ela continuou: "I'm not scared. I'm ashamed."<tr><td>Como viveu<td>Dos biscoitos da Rosa. Saía de noite<tr><td>Agora<td>A saída desabou e a pá quebrou. Está presa<tr><td>Precisa<td>De comida e de uma pá<tr><td>Dá<td>Dia 2: a pedra de amolar do Walter. Dia 3: os passos até a chave, na página arrancada<tr><td>No final<td>É a última a chegar no poço<tr><td>Falas<td>"Help? Can somebody listen to me?"<br>"Ex-wife."<br>"You might wanna write that down."</table></div></section>
+
+<section style="break-before:auto;margin-top:7mm"><h2>VÍTIMAS E CULPADO<small>ARQUIVO 06</small></h2>
+<div class="f"><h3>Henry, filho do médico</h3><table><tr><td>Idade<td>A mesma do protagonista<tr><td>Deixou<td>A casa na árvore, os brinquedos, a espada de madeira e um papelzinho<tr><td>Papelzinho<td>"Everything in here belongs to Henry. KEEP OUT."<tr><td>No final<td>É a menor das quatro luzes. O menino estende a espada, e ele não pega. A espada fica com o menino</table></div>
+<div class="f"><h3>O médico e a família</h3><table><tr><td>Eram<td>Quatro pessoas. O médico, a esposa, Henry e uma filha mais nova <span class="ab">PROPOSTA</span><tr><td>A lanterna<td>Acesa, queria dizer: estou aqui, pode vir<tr><td>Onde estão<td>Na caixa, no fundo do poço. As almas estão presas<tr><td>Falas<td>"Help... Can somebody listen to us?"</table></div>
+<div class="f"><h3>O prefeito</h3><table><tr><td>Motivo<td>Inveja do médico e uma dívida enorme com ele<tr><td>Método<td>Encomendou a caixa, matou a família, apagou a lanterna, jogou a caixa no poço, queimou a casa, mandou tapar o poço<tr><td>Arma<td>A pá, que guardou num baú do escritório<tr><td>Depois<td>Fez a cidade achar que Walter era doido. Morreu velho e respeitado<tr><td>Erros<td>Escreveu tudo no diário. Não viu que a esposa leu</table></div>
+<div style="break-inside:avoid"><h3>Provas do crime e onde o jogador encontra</h3><table><tr><th>Prova<th>Fonte<th>Dia<tr><td>A lanterna apagou antes do fogo<td>Rosa<td>1<tr><td>Uma caixa para 4 pessoas, 3 dias antes<td>Walter<td>2<tr><td>Corpos nunca achados, poço tapado na manhã seguinte<td>Tom<td>2<tr><td>A pá com uma mancha escura<td>Escritório<td>3<tr><td>A confissão<td>Diário do prefeito<td>3<tr><td>Onde está a família<td>Edith e a página arrancada<td>3<tr><td>Pedras queimadas embaixo da casa<td>Mãe<td>3</table></div></section>
+
+<section><h2>OS 4 DIAS<small>ARQUIVO 07</small></h2>
+<h3>Abertura (uns 2 min)</h3><ol><li>Tela escura. My Diary: "I asked for help. No one listened."</li><li>A casa aparece. Ele chega com a mãe.</li></ol>
+<h3>DIA 1: A casa que ninguém queria (uns 15 min)</h3><ol><li>Mãe: "Go play. Don't go too far."</li><li>Poço tapado, lanterna apagada: "It hasn't been lit in years."</li><li>A escada da casa na árvore está quebrada. Junta 8 sticks. Vê uma jarra no mato: "It's not mine."</li><li>Conserta a escada. Na casa na árvore: brinquedos, espada, papelzinho do Henry.</li><li>Corta o mato. Conhece o Walter. O machado está cego, e a pedra de amolar sumiu. "Who's Rosa?"</li><li>Puzzle 1: segue os tocos. No caminho, algo brilha embaixo de uma árvore caída.</li><li>Rosa perdeu uma jarra. É a do quintal. Ele volta, pega e devolve.</li><li>Ganha biscoitos, os passos até o barulho e o que ela viu da lanterna.</li><li>Anoitece. Jantar 1. Diário. Dorme.</li></ol>
+<h3>DIA 2: Os que ninguém ouviu (uns 16 min)</h3><ol><li>Conta os passos da Rosa. Pisa na sujeirinha: "Help? Can somebody listen to me?" O balão treme de leve.</li><li>A voz precisa de uma pá. Ele deixa cair os biscoitos pela fresta.</li><li>Ela empurra uma coisa para fora: a pedra de amolar. Não diz de quem é.</li><li>Devolve ao Walter, que conta da caixa, parte um tronco e dá o machado.</li><li>Vai para o oeste. Tom põe a condição: os óculos. Eram o brilho da árvore caída.</li><li>Tom mostra a biblioteca. O menino trava antes de entrar: "It has windows. It's fine."</li><li>Lê as 4 matérias. Puzzle 2: a ordem dos fatos. Não foi acidente.</li><li>Tom confessa que não abriu a porta para o Walter. Mostra a porta do escritório.</li><li>Anoitece. Jantar 2: o segredo. Diário. Dorme.</li></ol>
+<h3>DIA 3: O que o prefeito guardou (uns 17 min)</h3><ol><li>Quebra a porta com o machado, na barra de acerto. Pá no baú. Diário na mesa. Cutscene do incêndio.</li><li>Cava na sujeirinha com a pá, na barra de acerto. Escuro demais: "Maybe where there are bees."</li><li>Rosa: ratos de esgoto. Ele ajuda com a espada. Ganha o lampião aceso.</li><li>No caminho, Tom está na cabana, ouvindo o Walter.</li><li>Puzzle 3: túneis, buracos, flechas e criaturas. O lampião ilumina sozinho.</li><li>Edith conta a verdade, mostra a página com os passos e avisa para anotar.</li><li>Anoitece. Jantar 3. Diário. Do quarto, dá para ver o poço.</li></ol>
+<h3>DIA 4: A luz do médico (uns 10 min)</h3><ol><li>Manhã com a mãe: "I always hear you."</li><li>Puzzle 4: os passos da Edith, de memória ou do papel de quem joga. Cava e acha a chave.</li><li>Anoitece. Quebra as tábuas com o machado, na barra de acerto.</li><li>Acende a lanterna com o lampião. "For whatever it takes," huh?</li><li>Rosa, Walter, Tom e, por último, a Edith andam até o poço e ficam em volta. "Is the doctor's light on?"</li><li>"Help... Can somebody listen to us?" Animação dele descendo, e fade.</li><li>Abre a caixa com a chave. Final: ver o arquivo 15.</li></ol>
+<p><b>Total estimado: uns 60 minutos.</b> Só dá para saber jogando.</p></section>
+
+<section><h2>MISSÕES<small>ARQUIVO 08</small></h2>
+<table><tr><th>Dia<th>Quem<th>Precisa<th>Onde está, e por quê<th>Item que dá<th>Informação<th>Serve para
+<tr><td>1<td>Casa na árvore<td>8 sticks<td>Quintal<td>Espada<td>O papelzinho do Henry<td>Cortar mato, lutar
+<tr><td>1<td>Rosa<td>Jarra<td>Quintal. Ela largou quando ouviu o barulho<td>Biscoitos<td>Os passos. A lanterna<td>Achar a Edith. Puzzle 2
+<tr><td>1<td>Mãe<td>-<td>-<td>-<td>Biblioteca a oeste<td>Achar o Tom
+<tr><td>2<td>Edith<td>Biscoitos<td>Rosa deu<td>Pedra de amolar<td>Precisa de uma pá<td>Ajudar o Walter
+<tr><td>2<td>Walter<td>Pedra de amolar<td>Com a Edith, que pegou para afiar a pá<td>Machado<td>A caixa<td>Escritório e poço. Puzzle 2
+<tr><td>2<td>Tom<td>Óculos<td>Árvore caída, onde ele tropeçou<td>-<td>4 matérias, quadro, escritório<td>Entender o crime
+<tr><td>3<td>Rosa<td>Espantar os ratos<td>Casa dela<td>Lampião aceso<td>-<td>Túneis e lanterna
+<tr><td>3<td>Edith<td>Pá<td>Baú do escritório<td>-<td>Toda a verdade e os passos<td>Achar a chave
+<tr><td>4<td>Família<td>Chave e luz<td>Enterrada perto do poço<td>-<td>-<td>O final</table>
+<h3>O mapa das idas e voltas</h3>
+<h4>Linha principal</h4><div class="cad"><b>QUINTAL</b><i>jarra &gt;</i><b>ROSA</b><i>biscoitos e passos &gt;</i><b>EDITH</b><i>pedra &gt;</i><b>WALTER</b><i>machado &gt;</i><b>ESCRITÓRIO</b><i>pá &gt;</i><b>EDITH</b><i>passos &gt;</i><b>CHAVE</b><i>&gt;</i><b>POÇO</b></div>
+<h4>Linha da verdade</h4><div class="cad"><b>MÃE</b><i>biblioteca &gt;</i><b>TOM</b><i>precisa dos óculos &gt;</i><b>ÁRVORE CAÍDA</b><i>óculos &gt;</i><b>TOM</b><i>matérias &gt;</i><b>PUZZLE 2</b><i>&gt;</i><b>PORTA DO ESCRITÓRIO</b></div>
+<h4>Linha da luz</h4><div class="cad"><b>EDITH</b><i>abelhas? &gt;</i><b>ROSA</b><i>espada contra os ratos &gt;</i><b>LAMPIÃO</b><i>&gt;</i><b>TÚNEIS</b><i>&gt;</i><b>LANTERNA DO POÇO</b></div>
+<h3>"Isso aqui é do cara"</h3><p>Três coisas aparecem <b>antes</b> de o jogador saber de quem são. O jogo nunca avisa:</p><ul><li>a <b>jarra</b> no mato do quintal, da Rosa;</li><li>o <b>brilho</b> na árvore caída, do Tom;</li><li>a <b>pedra de amolar</b> que a Edith devolve.</li></ul>
+<h3>Bloqueios</h3><p>Tentar algo antes da hora mostra o que falta e aponta uma direção. Depois da primeira conversa, o NPC repete só a última frase.</p>
+<table><tr><th>Lugar<th>Falta<th>Fala<tr><td>Escada<td>8 sticks<td>It's broken. Maybe I could mend it with some sticks.<tr><td>Mato alto<td>Espada<td>I need something to cut through this.<tr><td>Tom<td>Óculos<td>I need my spectacles.<tr><td>Edith<td>Pá<td>I need a shovel.<tr><td>Túnel<td>Lampião<td>I need a light.<tr><td>Porta do escritório<td>Machado<td>It's locked. I need something to break it down.<tr><td>Poço, antes da hora<td>-<td>Not yet. I don't know what's down there.<tr><td>Caixa<td>Chave<td>I need a key.</table></section>
+
+<section><h2>ITENS<small>ARQUIVO 09</small></h2>
+<table><tr><th>Item<th>Onde se acha<th>Para que serve<th>Fica com ele?
+<tr><td>Stick (8)<td>Quintal, dia 1<td>Consertar a escada<td>Não. Gasta os 8
+<tr><td>Espada de madeira<td>Casa na árvore, dia 1<td>Cortar mato, lutar<td>Sim, até depois do final
+<tr><td>Jarra<td>Quintal, dia 1<td>Devolver à Rosa<td>Não
+<tr><td>Biscoitos de mel<td>Rosa, dia 1<td>Dar à Edith. Um fica para a mãe, contado só no diário<td>Não
+<tr><td>Pedra de amolar<td>Edith, dia 2<td>Devolver ao Walter<td>Não
+<tr><td>Machado<td>Walter, dia 2<td>Quebra coisas de madeira: porta do escritório, tábuas do poço<td>Sim
+<tr><td>Óculos<td>Árvore caída, dia 2<td>Devolver ao Tom<td>Não
+<tr><td>Pá<td>Baú do escritório, dia 3<td>Abrir o buraco da Edith, desenterrar a chave<td>Sim
+<tr><td>Lampião<td>Rosa, dia 3<td>Ilumina os túneis sozinho, só de estar com ele. Acende a lanterna do poço<td>Sim
+<tr><td>Chave<td>Enterrada perto do poço, dia 4<td>Abrir a caixa<td>Não
+<tr><td>Coração<td>Mato quebrado, 50% de chance<td>Cura 1 coração inteiro<td>Uso imediato</table>
+<h3>Regras</h3><ul><li>Item importante abre uma tela com um sprite maior, o nome e uma dica de uso.</li><li>Ele carrega no máximo 6 itens. O pior momento é o dia 4, com 5: espada, machado, pá, lampião e chave.</li><li>A página arrancada não é item: ele lê e solta.</li><li>Ao morrer, ele mantém todos os itens.</li><li>Um item certo abre cada caminho. Não dá para pular a ordem da história.</li></ul></section>
+
+<section><h2>TEXTOS ENCONTRADOS<small>ARQUIVO 10</small></h2>
+<p>Todos usam o balão de fala. No lugar do rosto, aparece o nome de onde vem o texto. Primeira versão, para reescrever.</p>
+<h3>My Diary</h3>
+<div class="q"><p><b>Abertura:</b> I asked for help. No one listened.</p><p><b>Dia 1:</b> We left the clock behind. I still listen for it. This house is too quiet. Dad would have fixed that.</p><p><b>Dia 2:</b> Mom wasn't hungry again. I left her a cookie. In the morning it was gone.</p><p><b>Dia 3:</b> I can see the well from my window. I know who is in there.</p><p><b>Final:</b> Someone asked for help. I listened.</p></div>
+<h3>Unpublished Research, Part 1 a 4</h3>
+<div class="q"><p><b>Part 1:</b> The doctor never charged the poor. While his lantern was lit, anyone could knock.</p><p><b>Part 2:</b> The house burned until morning. No one knows how it began.</p><p><b>Part 3:</b> They searched the ashes for three days. They found no one.</p><p><b>Part 4:</b> The next morning, someone had the well boarded up.</p></div>
+<h3>The Mayor's Diary</h3>
+<div class="q"><p><b>1:</b> They tip their hats to the doctor. To me, only when I make them.</p><p><b>2:</b> I owe him more than this town is worth. He never asks for it. That is what I can't forgive.</p><p><b>3:</b> I ordered a box. The carpenter asked what for. No one will believe him.</p><p><b>4:</b> It is done. His lantern was still lit. I put it out myself.</p><p><b>5:</b> They cried on my shoulder. I let them.</p><p><b>6:</b> The old tunnels are still there. (Direções: <span class="ab">EM ABERTO</span>) Mind the walls. They still shoot.</p><p><b>7:</b> Edith knows. I saw her with this book. If she finds the key, I will</p><p><b>8:</b> (página arrancada) Boy: You will what?</p></div>
+<h3>Papéis</h3>
+<div class="q"><p><b>Papelzinho na casa na árvore:</b> Everything in here belongs to Henry. KEEP OUT.</p><p><b>Página arrancada:</b> os passos do poço até a chave, com a letra da Edith. (<span class="ab">EM ABERTO</span>)</p></div>
+<h3>A conversa da página</h3><div class="q"><p>Edith: You might wanna write that down.<br>Boy: ...<br>Boy: Write it down?<br>Boy: *points at head*<br>Boy: The best notes are in here.</p></div><p>Ela está falando com quem joga, e o menino nem percebe. O jogo não mostra os passos em nenhum outro lugar. Quem esqueceu volta na Edith: "I'll say it one more time."</p></section>
+
+<section><h2>PUZZLES<small>ARQUIVO 11</small></h2>
+<div class="f"><h3>1. A floresta que se repete (dia 1)</h3><table><tr><td>Regra<td>Se sair pelo lado errado, a mesma tela se repete. Os tocos mostram o lado certo<tr><td>Quem ensina<td>Walter: siga os tocos<tr><td>Se errar<td>Volta ao começo da sequência. Não perde vida<tr><td>Depois<td>Resolvido uma vez, o caminho fica aberto, para as idas e voltas não cansarem <span class="ab">PROPOSTA</span></table></div>
+<div class="f"><h3>2. O quadro do Tom (dia 2)</h3><table><tr><td>Regra<td>Pôr 4 fatos em ordem<tr><td>Resposta<td>Caixa, lanterna apaga, fogo, poço tapado<tr><td>Pistas<td>Caixa: Walter. Lanterna: Rosa. Fogo e poço: matérias do Tom<tr><td>Se errar<td>Tom comenta, e dá para tentar de novo<tr><td>Trava<td>Só abre com as duas pistas já ouvidas</table></div>
+<div class="f"><h3>3. Os túneis (dia 3)</h3><table><tr><td>Regra<td>Seguir as direções do diário do prefeito, no escuro, só com a luz do lampião<tr><td>Buracos<td>Tiram meio coração e voltam para o começo da sala<tr><td>Flechas<td>Saem da parede em ritmo fixo. Tiram meio coração <span class="ab">PROPOSTA</span><tr><td>Criaturas<td>Poucas e fáceis. Qual bicho: <span class="ab">EM ABERTO</span><tr><td>Primeiro dano<td>"Ouch! That hurts." Só uma vez<tr><td>Falta<td>O caminho exato <span class="ab">EM ABERTO</span></table></div>
+<div class="f"><h3>4. Os passos da Edith (dia 4)</h3><table><tr><td>Regra<td>Contar os passos a partir do poço e cavar com a pá no lugar certo<tr><td>Quem ensina<td>Rosa, no dia 1: é o mesmo jeito dos passos até o barulho. Agora é mais difícil<tr><td>Memória<td>Quem joga precisa ter anotado. Se esqueceu, volta na Edith<tr><td>Se errar<td>Cava e não acha nada. Pode tentar de novo<tr><td>Falta<td>Quantos passos <span class="ab">EM ABERTO</span></table></div>
+<div class="f"><h3>Barra de acerto</h3><table><tr><td>Regra<td>Um risco vai e volta numa barra. Apertar espaço o mais perto possível do meio<tr><td>Onde<td>Porta do escritório, lugar da Edith e tábuas do poço. Só nesses momentos<tr><td>Se errar<td>Tenta de novo, sem castigo</table></div></section>
+
+<section><h2>CENÁRIOS<small>ARQUIVO 12</small></h2>
+<table><tr><th>Cenário<th>O que tem<th>Dias
+<tr><td>Casa, por dentro<td>Mesa do jantar, cozinha, porta<td>Todos
+<tr><td>Quarto<td>Cama, diário, janela para o poço<td>1, 2, 3
+<tr><td>Quintal<td>Casa, poço, lanterna, sticks, jarra, casa na árvore, sujeirinha, mato alto<td>Todos
+<tr><td>Casa na árvore, por dentro<td>Espada, brinquedos, papelzinho<td>1
+<tr><td>Cabana do Walter<td>Walter, tocos, árvores<td>1, 2, 3
+<tr><td>Floresta que se repete<td>Tocos, mato, árvore caída com o brilho, bichos<td>1, 2
+<tr><td>Casa da Rosa<td>Rosa, colmeias, ratos<td>1, 3
+<tr><td>Fachada da biblioteca<td>Tom na porta. A oeste da casa<td>2
+<tr><td>Biblioteca<td>4 prateleiras, quadro, janelas, porta do escritório<td>2, 3
+<tr><td>Escritório do prefeito<td>Baú com a pá, mesa com o diário<td>3
+<tr><td>Túneis<td>Corredores de 1 bloquinho, buracos, flechas, criaturas, Edith<td>3
+<tr><td>Fundo do poço<td>Corda, caixa da família<td>4</table>
+<h3>Regras dos cenários</h3><ul><li>Limites só com mato e árvores. <b>Não tem rio.</b></li><li>Fundo escuro com traço claro, dentro e fora.</li><li>Cada tela tem 20x10 bloquinhos. A câmera é fixa. Sair pela borda troca de tela.</li><li>Tu monta os cenários no GameMaker com as peças prontas.</li></ul></section>
+
+<section><h2>MECÂNICAS<small>ARQUIVO 13</small></h2>
+<table><tr><th style="width:34mm">Sistema<th>Como funciona
+<tr><td>Andar<td>WASD. Anda de bloquinho em bloquinho, 1 a cada 11 quadros. No caminho aparece um quadro no meio dos dois, só de animação: é impossível parar nele. Parado, continua olhando para o último lado
+<tr><td>Espaço<td>Se tem algo na frente, interage. Se não, usa o item escolhido. Também avança a fala
+<tr><td>Espada<td>Só depois de achar. Acerta o bloquinho da frente
+<tr><td>Vida<td>Começa com 6 corações. Todo golpe tira meio. Só baús aumentam o máximo
+<tr><td>Morrer<td>Volta a um ponto fixo com todos os itens. Onde: <span class="ab">EM ABERTO</span>
+<tr><td>Mato que quebra<td>Com a espada. 50% de chance de soltar um coração. O desenho é diferente do mato fechado
+<tr><td>Inimigos<td>Ratos na Rosa e criaturas nos túneis, fáceis. Andam numa área de 6x6 em volta de onde foram colocados. Perseguem quem entra, desistem quando sai. Quantos golpes aguentam: <span class="ab">EM ABERTO</span>
+<tr><td>Lampião<td>Até 2 bloquinhos: tudo visível. Até 4: quadriculado. Depois: escuro total. Não acaba. As distâncias são ajustáveis
+<tr><td>Buracos e flechas<td>Só nos túneis. Ver arquivo 11
+<tr><td>Dias<td>4 dias. O relógio anda conforme a história avança, não em tempo real. Sem pressa e sem missão perdida. A cor da tela não muda
+<tr><td>Save<td>1 por dia, com o relógio na metade. Um brilhinho aparece a 3 bloquinhos do player, só em chão livre, e vira o ícone. Se não couber a 3, aparece a 2 ou a 1. Passou por cima, salvou: "Game saved."
+<tr><td>Anoitecer<td>Terminou o que era do dia, anoitece. Voltar para casa, jantar, diário, dormir
+<tr><td>Trocas<td>O NPC precisa de algo, e dá algo. O jogo não avisa de quem é cada coisa</table>
+<h3>As peças são independentes</h3><p>Cada peça funciona sozinha quando tu coloca na room. O que muda de uma para outra (fala, item, destino da porta) se edita na própria peça, sem mexer no código.</p></section>
+
+<section><h2>TELAS<small>ARQUIVO 14</small></h2>
+<p>Tela de 240x144 pixels, ou 20x12 bloquinhos de 12x12, ampliada sem borrar (janela de 1200x720). Mapa: 20x10. Painel: as 2 últimas linhas. A imagem é da simulação aprovada: as formas são provisórias.</p>
+<p style="margin:2mm 0 3mm"><img src="tela-fala.png" style="width:150mm;display:block;image-rendering:pixelated"></p>
+<h3>Painel</h3><table><tr><th>Lugar<th>O que mostra<tr><td>Esquerda<td>6 corações<tr><td>Meio<td>6 espaços de itens. As teclas 1 a 6 ou a rodinha do mouse escolhem, e o escolhido fica aceso<tr><td>Ao lado<td>Sticks, no formato 3/8. Some depois que a escada é consertada<tr><td>Direita<td>Relógio redondo, como o do Minecraft: metade sol, metade noite. Um visor fixo tampa a parte de baixo, e o disco gira conforme o progresso</table>
+<h3>Balão de fala</h3><table><tr><th>Parte<th>Regra<tr><td>Balão<td>Claro, com letra escura e moldura. 2 linhas de até 18 letras. Se passar, o mesmo personagem continua no próximo<tr><td>Turnos<td>Um personagem por balão. O menino na esquerda, os outros na direita<tr><td>Rosto<td>22x22, numa caixinha de 32x32 colada embaixo do balão<tr><td>Digitação<td>17 letras por segundo<tr><td>Hesitação<td>Um balão só com "...", ponto por ponto, bem mais devagar<tr><td>Tremor<td>Balão e cenário tremem de leve em momentos de emoção<tr><td>Setinha<td>Pula 1 pixel. A moldura some só no espaço dela. Espaço avança<tr><td>Posição<td>Em cima. Se o player estiver na parte de cima da tela, o balão vai para baixo<tr><td>Letra<td>Desenhada para o jogo, 8x8, no estilo do Woodland</table>
+<h3>Cores</h3><p><span class="cor" style="background:#d2d0c7"></span> Clara #D2D0C7 &nbsp;&nbsp; <span class="cor" style="background:#1f1e1b"></span> Escura #1F1E1B. Só essas duas.</p></section>
+
+<section><h2>CUTSCENES<small>ARQUIVO 15</small></h2><p>O jogador não controla. Barras pretas, movimento lento, sprites do jogo e alguns quadros especiais teus.</p>
+<table><tr><th style="width:36mm">Cutscene<th>O que acontece<tr><td>1. Chegada<td>Tela escura, primeira página do diário. A casa aparece, e os dois chegam<tr><td>2. O incêndio (dia 3)<td>Depois do diário do prefeito. A silhueta dele, olhando a casa queimar<tr><td>3. Edith (dia 3)<td>A luz do lampião revela a Edith aos poucos<tr><td>4. A luz (dia 4)<td>A lanterna acende. Rosa, Walter, Tom e a Edith andam até o poço e ficam em volta. Ele desce, e a tela escurece<tr><td>5. Final (dia 4)<td>Ver abaixo</table>
+<h3>O final, cena por cena</h3><ol><li>A caixa abre. Quatro luzes sobem do poço.</li><li>A menor para na frente do menino. É o Henry.</li><li>Ele estende a espada para devolver. O Henry não pega. A espada fica com ele.</li><li>As luzes somem no céu. A lanterna apaga.</li><li>Tela escura. My Diary: <b>"Someone asked for help. I listened."</b></li><li>Outra noite. Ele sai de casa com a lanterna na mão, vai até o poço e acende a luz do médico de novo.</li><li>Fade. <b>Garden Secrets.</b> Créditos.</li></ol>
+<div class="q"><p><b>O que significa:</b> a lanterna dizia "estou aqui, pode vir". Quando ele acende por conta própria, vira a pessoa que faltou para ele.</p></div></section>
+
+<section><h2>LISTA DE SPRITES<small>ARQUIVO 16</small></h2>
+<p>Tudo na cor <b>clara</b> (#D2D0C7) com fundo transparente, origem em Top Left. O desenho é todo teu: aqui só tem nome, tamanho e o que é. Os sprites marcados com <b>já existe</b> estão no projeto com um provisório: abre com dois cliques, clica em Edit Image e desenha por cima, sem mudar o nome nem o tamanho. Nomes e tamanhos com * são <span class="ab">PROPOSTA</span>, e eu confirmo a lista final em cada passo. Coração, setinha, moldura e letras são do Claude.</p>
+<table><thead><tr><th>Grupo<th>Sprites<th>Tamanho</thead>
+<tr><td>Protagonista<td>spr_player_right, spr_player_left, spr_player_up, spr_player_down <b>(já existem)</b><td>12x12 cada
+<tr><td>Personagens<td>spr_mom, spr_walter*, spr_rosa*, spr_tom*, spr_edith*<td>12x12 cada
+<tr><td>Rostos<td>spr_face_boy <b>(já existe)</b>, spr_face_mom, spr_face_walter, spr_face_rosa, spr_face_tom, spr_face_edith, spr_face_henry<td>22x22 cada
+<tr><td>Inimigos<td>spr_rat*, spr_tunnel_enemy*<td>12x12 cada
+<tr><td>Casa<td>spr_house, spr_door<td>60x48, 12x12
+<tr><td>Dentro de casa*<td>spr_table, spr_bed, spr_window. Piso e parede em peças<td>24x12, 12x24, 12x12
+<tr><td>Quintal<td>spr_well_closed, spr_well_open*<td>24x24 cada
+<tr><td>Quintal<td>spr_lantern_off, spr_lantern_on*, spr_dirt* (sujeirinha), spr_hole* (buraco cavado)<td>12x12 cada
+<tr><td>Árvores<td>spr_tree, spr_treehouse<td>48x60 cada
+<tr><td>Escada<td>spr_ladder_broken, spr_ladder<td>12x24 cada
+<tr><td>Casa na árvore, dentro*<td>spr_toy_1, spr_toy_2, spr_toy_3, spr_note. Piso e parede em peças<td>12x12 cada
+<tr><td>Floresta<td>spr_bush (mato que quebra), spr_stump*, spr_stump_split* (tronco partido do Walter)<td>12x12 cada
+<tr><td>Floresta<td>spr_log* (árvore caída), spr_log_shine* (com o brilho)<td>36x12 cada
+<tr><td>Casas dos outros*<td>spr_cabin (Walter), spr_house_rosa<td>60x48 cada
+<tr><td>Rosa<td>spr_hive*<td>12x12
+<tr><td>Biblioteca*<td>spr_library (fachada)<td>72x60
+<tr><td>Biblioteca*<td>spr_shelf (prateleira), spr_board (quadro)<td>24x24, 48x36
+<tr><td>Escritório*<td>spr_door_locked, spr_door_broken, spr_chest, spr_chest_open<td>12x12 cada
+<tr><td>Escritório*<td>spr_desk (mesa com o diário)<td>24x24
+<tr><td>Túneis*<td>spr_pit (buraco), spr_arrow_trap, spr_arrow_right, spr_arrow_left, spr_arrow_up, spr_arrow_down<td>12x12 cada
+<tr><td>Fundo do poço*<td>spr_box_closed, spr_box_open<td>36x24 cada
+<tr><td>Fundo do poço*<td>spr_rope<td>12x12, repete
+<tr><td>Itens<td>spr_stick, spr_sword, spr_axe <b>(já existem)</b>, spr_key<td>12x12 cada
+<tr><td>Itens*<td>spr_jar, spr_cookie, spr_whetstone, spr_glasses, spr_shovel, spr_lamp<td>12x12 cada
+<tr><td>Tela de item*<td>Uma versão maior e mais detalhada de cada item importante<td>48x48 cada
+<tr><td>Save<td>spr_save_sparkle (brilhinho, 3 quadros), spr_save (ícone, 2 quadros), spr_face_save (no lugar do rosto) <b>(já existem)</b><td>12x12, 12x12, 22x22
+<tr><td>Relógio<td>spr_clock_disc (o disco que gira: sol em cima, noite embaixo) <b>(já existe)</b><td>28x28
+<tr><td>Final*<td>spr_soul (luzes grandes), spr_soul_small (Henry)<td>12x12 cada
+<tr><td>Cutscenes*<td>Casa queimando e silhueta do prefeito<td><span class="ab">EM ABERTO</span>
+<tr><td>Peças de chão e parede<td>spr_tiles_garden, spr_tiles_house*, spr_tiles_treehouse*, spr_tiles_forest*, spr_tiles_library*, spr_tiles_tunnel*, spr_tiles_well*<td>Várias peças de 12x12 lado a lado</table>
+</section>
+
+<section><h2>PLANO E PENDÊNCIAS<small>ARQUIVO 17</small></h2>
+<h3>Quem faz o quê</h3><table><tr><th>Tu<th>Claude<tr><td>Todos os sprites finais. Montagem dos cenários. Reescrita dos diálogos<td>Toda a programação. Interface simples: coração, moldura, setinha e letras. Provisórios só com formas lisas. Primeira versão dos textos</table>
+<h3>Passos do dia 1</h3><table><tr><th>Passo<th>O que entra<th>Situação<tr><td>1. Andar<td>Movimento, paredes, tamanho 12x12 e cores novas<td><b>Pronto. Falta teu teste da versão nova</b><tr><td>Sistemas<td>Balão de fala, painel, itens, relógio e save<td><b>Prontos. Falta teu teste</b><tr><td>2. Casa<td>Entrar e sair pela porta<td>Próximo<tr><td>3. Mãe<td>A mãe e as primeiras falas<td>-<tr><td>4. Quintal<td>Poço, lanterna, árvores, troca de tela<td>-<tr><td>5. Sticks<td>Coleta, tela de item, bloqueio da escada<td>-<tr><td>6. Espada<td>Casa na árvore, mato, corações<td>-<tr><td>Depois<td>Walter, tocos, Rosa, jarra, anoitecer, jantar, diário, barra de acerto, inimigos<td>A dividir em passos</table>
+<p>As cutscenes ficam por último, porque usam tudo pronto.</p>
+<h3>O que ainda está em aberto</h3><ul><li>O nome final do jogo.</li><li>Nome do protagonista e nomes finais de todos.</li><li>Qual criatura vive nos túneis e quantos golpes os inimigos aguentam.</li><li>Quantos passos a Rosa e a Edith mandam dar.</li><li>O caminho dos túneis.</li><li>Para onde ele volta quando morre.</li><li>Onde ficam os baús que aumentam a vida.</li></ul>
+<h3>Fora do jogo, por decisão tua</h3><p>Rio. Narrador. Cachorro do Walter. Depoimento escrito pelo Tom. Broche e lata da Rosa. Edith pedir segredo. Mãe na cena final. Último jantar com todos. Devolver a espada ao Henry. Tom calçando a porta com a cadeira e a vela reacesa no fogão (ficam só no livro).</p>
+<div class="carimbo" style="margin-top:8mm">CASO EM ANDAMENTO</div></section>
+</html>
