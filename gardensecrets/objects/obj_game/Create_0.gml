@@ -3,7 +3,6 @@
 
 window_set_caption("Garden Secrets");
 randomise();
-state_new();
 
 // Tela ampliada sem borrar
 gpu_set_texfilter(false);

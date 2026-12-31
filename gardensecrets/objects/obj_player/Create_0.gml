@@ -44,7 +44,7 @@ walk = function(_dir) {
 	var _y = y + dir_y[_dir] * TILE;
 	var _door = door_at(_x, _y);
 	if (_door != noone) {
-		room_change(_door.target_room);
+		_door.push();
 	} else if (tile_free(_x, _y)) {
 		x = _x;
 		y = _y;

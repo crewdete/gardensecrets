@@ -9,7 +9,7 @@
 //   ]);
 //
 // Texto grande demais continua sozinho no próximo balão.
-// As frases do jogo ainda NÃO estão aqui: entram cena por cena.
+// As falas do jogo ficam todas no script scr_story.
 // ============================================================
 
 /// Uma fala
@@ -25,6 +25,7 @@ function line(_who, _text, _shake = false) {
 function speaker_get(_who) {
 	switch (_who) {
 		case "boy":      return { face: spr_face_boy, left: true };
+		case "mom":      return { face: spr_face_mom };
 		case "test_npc": return { face: spr_face_test_npc };
 		case "save":     return { face: spr_face_save, small: true };
 		case "my_diary": return { name: "My Diary", left: true, diary: true };

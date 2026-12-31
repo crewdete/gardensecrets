@@ -57,6 +57,7 @@ function save_write() {
 		show_sticks: global.show_sticks,
 		day: global.day,
 		day_progress: global.day_progress,
+		story: global.story,
 		room_name: room_get_name(room),
 		px: obj_player.x,
 		py: obj_player.y,
@@ -89,6 +90,8 @@ function save_load() {
 	global.show_sticks = _data.show_sticks;
 	global.day = _data.day;
 	global.day_progress = _data.day_progress;
+	global.story = _data[$ "story"] ?? {};
+	global.cutscene = false;
 	global.save_used = true;
 	global.save_waiting = false;
 	global.start_position = { px: _data.px, py: _data.py, facing: _data.facing };

@@ -7,8 +7,8 @@ if (room_changing()) {
 	exit;
 }
 
-// Conversando, ele fica parado até o último balão fechar
-if (instance_exists(obj_dialogue)) {
+// Conversando, ele fica parado até o último balão fechar. Em cena, também
+if (instance_exists(obj_dialogue) || global.cutscene) {
 	hold_dir = -1;
 	next_dir = -1;
 	exit;
@@ -45,6 +45,7 @@ if (move_timer == 0) {
 if (move_timer == 0 && !room_changing() && keyboard_check_pressed(vk_space)) {
 	var _front = collision_point(x + dir_x[facing] * TILE + TILE / 2, y + dir_y[facing] * TILE + TILE / 2, obj_npc, false, true);
 	if (_front != noone) {
+		_front.look_at_player();
 		_front.talk();
 	}
 }

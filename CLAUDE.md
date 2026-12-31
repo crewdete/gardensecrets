@@ -11,13 +11,13 @@ Onde está cada coisa:
 - `docs/gardensecrets-fases.pdf` é ANTIGO, não usar.
 - Para mudar os PDFs: editar `docs/fonte/dossie.html` ou `docs/fonte/livro.txt` e rodar `bash docs/fonte/gerar-pdfs.sh`.
 
-## Estado atual (30/12/2026)
+## Estado atual (31/12/2026)
 - Aplicado no jogo: 12x12, tela 20x10, cores novas, balão de fala, painel, relógio e save. **O usuário testou com F5 e aprovou.** O relógio agora gira só no sentido horário (falta ele confirmar que viu).
 - Passo 2 (CASA): **testado com F5 e aprovado por ele em 30/12/2026** (programação). Faltam os desenhos dele. `rm_front` (frente, o jogo começa nela), `rm_house`, `rm_garden` (quintal dos fundos). SEM tilesets: cada peça é um objeto com sprite próprio.
 - Livro versão 3: narração do livro antigo (ele prefere esse jeito de contar) + diálogos, pai e bullying da versão nova. Dossiê aprovado, não precisa refazer.
-- Ele está desenhando os sprites. O `spr_save_sparkle` já é dele: NUNCA sobrescrever.
+- **Desenhos DELE (nunca sobrescrever), 31/12/2026:** spr_player_* e spr_mom_* (4 direções, 2 quadros cada, a mãe com trancinhas), spr_face_boy, spr_face_mom, spr_house, spr_house_back, spr_door, spr_floor, spr_grass, spr_bush, spr_fence, spr_path, spr_table, spr_table_dinner, spr_stick, spr_clock_disc, spr_save (coração vazio que se enche), spr_save_sparkle, spr_wall_side. Ainda faltam: spr_wall_top, spr_window, spr_bed, spr_face_save, spr_sword, spr_axe. Ele quer manter como estão: spr_dialogue_arrow, spr_talk, spr_heart.
 - Livro também em inglês: `docs/gardensecrets-livro-en.pdf`, fonte `docs/fonte/livro-en.txt`. Mudou um, mudar o outro.
-- Próximo: Passo 3 (MÃE). Só começar quando o usuário mandar.
+- Passo 3 (MÃE): **testado com F5 e aprovado por ele em 31/12/2026.** Abertura (`obj_arrival`), mãe (`obj_mom`), setinha, porta do jardim trancada até falar com ela. Ele mudou umas falas no `scr_story`.
 - Já combinados e ainda NÃO programados, entram no passo deles: tela de item, bloqueios, barra estilo Undertale, inimigos, escuro do túnel com lampião, troca de tela, cutscenes.
 
 
@@ -46,7 +46,7 @@ O usuário faz o visual e a montagem (front-end):
 Por isso, cada peça precisa funcionar sozinha quando colocada na room. O que muda de uma pra outra (fala, item, destino da porta, o que o NPC quer e dá) deve ser fácil de editar na própria peça, de preferência com as variáveis da instância (Variable Definitions), sem mexer no código.
 
 LIMITES (pedidos pelo usuário, valem sempre):
-- O Claude NUNCA cria arte definitiva: todo sprite final é do usuário. **Mudou em 30/12/2026, a pedido dele:** os placeholders agora são NO TEMA (a cerca parece cerca, o caminho são pedrinhas), simples, em vez de quadrado liso com letra. A interface simples (coração, moldura, setinha, letras, visor do relógio) continua liberada. Pode dar ideias de arte.
+- O Claude NUNCA cria arte definitiva: todo sprite final é do usuário. **Mudou em 30/12/2026, a pedido dele:** os placeholders agora são NO TEMA (a cerca parece cerca, o caminho são pedrinhas), simples, em vez de quadrado liso com letra. A pedido dele, o Claude também faz um EXEMPLO do menino, da mãe e dos rostos, só pra ele ter ideia: ele redesenha todos. A interface simples (coração, moldura, setinha, letras, visor do relógio) continua liberada. Pode dar ideias de arte.
 - Compilação: autorizada só com `bash tools/compilar.sh`, que apaga a versão anterior e deixa uma única compilação (em %LOCALAPPDATA%\Temp\gardensecrets-build, fora do repositório). Não compilar em outros lugares nem deixar sobras. O teste jogando é do usuário, com o F5.
 
 
@@ -158,7 +158,15 @@ Os números ficam no script `scr_config`.
 - Letras: sprite `spr_font`, desenhado pelo Claude no estilo do Woodland (a licença da fonte original não foi confirmada).
 - Todo o texto do jogo é em INGLÊS, com algumas palavras de época, sem exagero.
 
+**Onde ficam as falas (pedido dele, vale sempre).** TODAS as falas do jogo ficam no script `scr_story` (pasta Scripts), uma função por cena, com título. Nunca escrever fala em outro lugar. Ele mesmo edita ali: antes de mexer nesse arquivo, ler a versão dele e NUNCA sobrescrever. Em toda entrega com fala, dizer em qual script e função ela está.
+
+**História** (`scr_state`). `story_set("nome")` marca que algo aconteceu, `story_done("nome")` pergunta. Vai junto no save. `global.cutscene` = cena acontecendo, o player não anda. Porta trancada: variável `need` da `obj_door`. NPC anda com `walk_path`. `SKIP_OPENING` no `scr_config` pula a abertura, pra testar.
+
 **Bloqueios.** Tentar algo antes da hora mostra o que falta e aponta a direção. Na segunda conversa, o NPC repete só a última frase.
+
+**Sinal de conversa.** TODO NPC tem uma setinha (`spr_talk`, igual à do balão, pequena, subindo e descendo) em cima da cabeça, sem o fundo do cenário só onde ela está, enquanto o player ainda precisa falar com ele. Falou, some. Volta só quando ele tiver assunto novo.
+
+**NPCs andando.** Só a mãe tem 4 sprites (como o player), e tem colisão parada e andando. Os outros têm menos: só se mexem no final e durante as tarefas deles.
 
 **Tela de item.** Sprite maior e detalhado, nome e dica de uso.
 
@@ -178,14 +186,14 @@ Os números ficam no script `scr_config`.
 ## 8 e 9. A HISTÓRIA
 1864. Um menino pobre de uns 10 anos se muda com a mãe pra uma casa barata, construída em cima da casa queimada do médico (1824). O prefeito matou a família por inveja e dívida, trancou os 4 numa caixa, jogou no poço e queimou a casa. 4 dias, uns 60 minutos. Cena por cena: `docs/roteiro-jogo.md`.
 - **Jogo:** sem narrador, sem detalhe que não dá pra mostrar. **Livro:** os detalhes todos. O jogo não depende do livro.
-- **Roteiro = guia, igual de filme.** Na hora de cada cena, mostrar só as falas dela. Ele muda o jeito de escrever, não o sentido. Salvar a versão dele e só então programar. **Nenhuma frase da história está no código ainda, por pedido dele.**
+- **Roteiro = guia, igual de filme.** Na hora de cada cena, mostrar só as falas dela. Ele muda o jeito de escrever, não o sentido. Salvar a versão dele e só então programar. Só entram no código as frases que ele já aprovou.
 
 
 ## 10. PLANO DA PARTE 1
 Um passo por vez. Só passar pro próximo quando o usuário disser que o atual funciona.
 1. ANDAR e sistemas (fala, painel, relógio, save): feito e aprovado.
 2. CASA: frente, casa e quintal dos fundos, portas, troca de ambiente. Feito e aprovado, faltam os desenhos dele.
-3. MÃE: a mãe e as primeiras falas. Ele desenha a mãe e o rosto dela.
+3. MÃE: abertura, chegada, conversa em casa. Feito e aprovado.
 4. QUINTAL: poço, lanterna, colisão das árvores, troca de tela.
 5. STICKS: coleta, tela de item, bloqueio e conserto da escada.
 6. ESPADA: casa na árvore por dentro, espada, mato, coração com 50% de chance.
@@ -216,5 +224,5 @@ A lore carrega o jogo. O objetivo é uma história simples, com coração, que f
 
 ## 14. PLACAR: O QUE ELE APROVOU E O QUE NÃO QUER
 **Aprovado:** tudo que está nas seções 5 e 7; a outra criança do médico ser uma menina menor que o Henry; a narração do primeiro livro; "..." nas pausas, no jogo e no livro; falas de bloqueio; Edith no poço no final; praticamente todos os diálogos do livro no jogo; a conversa de anotar os passos (fim do dia 3); quem esqueceu volta na Edith; bullying contado como segredo pra mãe, que já sabia pela escola.
-**Não quer:** escurecer ao passar pela porta; ver o chão através dos sprites; andar com quadro no meio; tremor forte; peça vazia e muita variação de peças; azul, verde ou âmbar; narrador no jogo; relógio de tira; relógio girando pra trás; mais de um save por dia; reacender a vela no fogão dentro do jogo; ratos vindos do buraco do menino ou atacando as abelhas; bullying na cena do buraco; Tom com a cadeira no jogo; o jogo repetir os passos no poço; diálogo inteiro repetido; balão grande; arte feita pelo Claude além da interface; mudança grande sem ele confirmar; livro com cara de robô ou de IA. Ver também a seção 8 do rascunho.
+**Não quer:** diário do menino poético ou bem escrito demais; escurecer ao passar pela porta; ver o chão através dos sprites; andar com quadro no meio; tremor forte; peça vazia e muita variação de peças; azul, verde ou âmbar; narrador no jogo; relógio de tira; relógio girando pra trás; mais de um save por dia; reacender a vela no fogão dentro do jogo; ratos vindos do buraco do menino ou atacando as abelhas; bullying na cena do buraco; Tom com a cadeira no jogo; o jogo repetir os passos no poço; diálogo inteiro repetido; balão grande; arte feita pelo Claude além da interface; mudança grande sem ele confirmar; livro com cara de robô ou de IA. Ver também a seção 8 do rascunho.
 **Era só exemplo dele:** "and finally", "vai comer / yes mom", estrela do save.

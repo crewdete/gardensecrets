@@ -16,6 +16,20 @@ function state_new() {
 	global.save_waiting = false; // o save apareceu e ainda não foi pego
 	global.save_used = false;    // o save deste dia já apareceu
 	global.start_position = undefined;
+	global.story = {};           // o que já aconteceu na história
+	global.cutscene = false;     // cena acontecendo: o player não anda
+}
+
+// ---------------- História ----------------
+
+/// Marca que algo aconteceu. Ex.: story_set("mom_day1")
+function story_set(_name) {
+	global.story[$ _name] = true;
+}
+
+/// Isso já aconteceu?
+function story_done(_name) {
+	return global.story[$ _name] ?? false;
 }
 
 // ---------------- Itens ----------------
@@ -74,3 +88,6 @@ function day_next() {
 	global.save_waiting = false;
 	instance_destroy(obj_save);
 }
+
+// Roda sozinho quando o jogo abre, antes de qualquer objeto
+state_new();

@@ -23,6 +23,7 @@ Etiquetas:
 - Sem narrador. A história chega pelos diálogos, pelas anotações e pelo diário do fim do dia.
 - Balão e cenário tremem de leve em momento de emoção: zumbido na casa da Rosa, medo no buraco da Edith, pedra no machado do Walter.
 - Diário: tela toda escura, sem painel, só o balão.
+- **Tudo que o menino ESCREVE (todos os diários dele) é simples, como criança de 10 anos**: "I asked for help, but nobody listened to me", e não "I asked for help. No one listened." Os diários 1, 2, 3 e o final ainda estão no jeito antigo: reescrever e mostrar pra ele quando chegar a cena. O final tem que combinar com a abertura (algo como "Somebody asked for help and I listened.").
 - **Segunda conversa:** o NPC repete só a última frase, o pedido. Nunca o diálogo inteiro.
 
 
@@ -49,18 +50,42 @@ As falas abaixo são a primeira versão em inglês, tiradas do livro: **[RASCUNH
 **Só programar a fala de uma cena quando chegar o passo dela.**
 
 ### Abertura
-> My Diary: I asked for help. No one listened. [APROVADO]
+Cena decidida pelo usuário em 30/12/2026. [APROVADO] em 30/12/2026. Estão no jogo, no script `scr_story`: se ele mudar lá, vale a versão de lá.
 
-Chegada:
-> Boy: All of this is ours?
-> Mom: All of it.
-> Boy: How much did it cost?
+**Tela preta** (caixa grande do diário). Escrito por uma criança de 10 anos: frase simples e corrida, nada poético.
+> My Diary: I asked for help, but nobody listened to me.
+> My Diary: Then we moved to a new town and a new house. Mom says it will be good for us. She says that all the time.
+
+**Chegada, na frente da casa.** O caminho de pedras fica entre os dois: menino na esquerda, mãe na direita, na metade entre a estrada e a casa. A conversa abre sozinha. A mãe se infantiliza um pouco pra animar o filho; o menino acha tudo ruim.
+> Mom: Do you smell that? It's fresh air!
+> Boy: It stinks.
 > Mom: ...
-> Mom: Grab the other end.
+> Mom: You're going to make new friends...
+> Mom: And you'll have so much room to play!
+> Boy: Really?
+> Mom: Yes, I promise. You'll love it!
+> Boy: ...
+> Boy: At least it has a nice garden.
+> Mom: That's the spirit! Let's go in!
+
+A mãe entra na casa sozinha, rapidinho, e só então o player anda. (O "Grab the other end" e o preço da casa ficam só no livro.)
 
 ### Dia 1
-**Casa**
-> Mom: Go play. Don't go too far.
+**Casa.** A mãe está do lado da mesa, com a setinha na cabeça.
+> Mom: Hey! Curious about the garden, huh?
+> Boy: ...
+> Mom: Go explore! Maybe you'll find something.
+> Boy: Find something? Like what?
+> Mom: A treasure! *laughs*
+> Boy: Okay...
+> Mom: Just don't go too far. Love you!
+> Boy: Okay. Love you, Mom.
+
+Falar de novo (sem setinha):
+> Mom: Just don't go too far.
+
+Porta do jardim, antes de falar com ela:
+> Boy: I have to ask Mom first.
 
 **Poço**
 > Boy: It hasn't been lit in years.

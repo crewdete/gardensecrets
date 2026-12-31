@@ -1,3 +1,16 @@
+// Setinha em cima de quem tem assunto novo. O fundo some só atrás dela
+if (!instance_exists(obj_dialogue) && !global.cutscene) {
+	var _bob = (timer div ARROW_TIME) mod 2;
+	with (obj_npc) {
+		if (has_news()) {
+			var _tx = x + (TILE - sprite_get_width(spr_talk)) div 2;
+			var _ty = y - sprite_get_height(spr_talk) - 2 + _bob;
+			draw_box(_tx - 1, _ty - 1, sprite_get_width(spr_talk) + 2, sprite_get_height(spr_talk) + 2, COLOR_DARK);
+			draw_sprite(spr_talk, 0, _tx, _ty);
+		}
+	}
+}
+
 // PAINEL
 var _x = 0;
 var _y = MAP_H;
