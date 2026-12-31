@@ -14,8 +14,9 @@ Onde está cada coisa:
 ## Estado atual (31/12/2026)
 - Aplicado no jogo: 12x12, tela 20x10, cores novas, balão de fala, painel, relógio e save. **O usuário testou com F5 e aprovou.** O relógio agora gira só no sentido horário (falta ele confirmar que viu).
 - Passo 2 (CASA): **testado com F5 e aprovado por ele em 30/12/2026** (programação). Faltam os desenhos dele. `rm_front` (frente, o jogo começa nela), `rm_house`, `rm_garden` (quintal dos fundos). SEM tilesets: cada peça é um objeto com sprite próprio.
+- **Ajustes testados com F5 e aprovados em 31/12/2026:** parede única na casa, 5 corações, painel com o stick sem encostar na barra nem no número.
 - Livro versão 3: narração do livro antigo (ele prefere esse jeito de contar) + diálogos, pai e bullying da versão nova. Dossiê aprovado, não precisa refazer.
-- **Desenhos DELE (nunca sobrescrever), 31/12/2026:** spr_player_* e spr_mom_* (4 direções, 2 quadros cada, a mãe com trancinhas), spr_face_boy, spr_face_mom, spr_house, spr_house_back, spr_door, spr_floor, spr_grass, spr_bush, spr_fence, spr_path, spr_table, spr_table_dinner, spr_stick, spr_clock_disc, spr_save (coração vazio que se enche), spr_save_sparkle, spr_wall_side. Ainda faltam: spr_wall_top, spr_window, spr_bed, spr_face_save, spr_sword, spr_axe. Ele quer manter como estão: spr_dialogue_arrow, spr_talk, spr_heart.
+- **Desenhos DELE (nunca sobrescrever), 31/12/2026:** spr_player_* e spr_mom_* (4 direções, 2 quadros cada, a mãe com trancinhas), spr_face_boy, spr_face_mom, spr_house, spr_house_back, spr_door, spr_floor, spr_grass, spr_bush, spr_fence, spr_path, spr_table, spr_table_dinner, spr_stick, spr_clock_disc, spr_save (coração vazio que se enche), spr_save_sparkle. Ainda faltam: spr_wall_top, spr_window, spr_bed, spr_face_save, spr_sword, spr_axe. Ele quer manter como estão: spr_dialogue_arrow, spr_talk, spr_heart.
 - Livro também em inglês: `docs/gardensecrets-livro-en.pdf`, fonte `docs/fonte/livro-en.txt`. Mudou um, mudar o outro.
 - Passo 3 (MÃE): **testado com F5 e aprovado por ele em 31/12/2026.** Abertura (`obj_arrival`), mãe (`obj_mom`), setinha, porta do jardim trancada até falar com ela. Ele mudou umas falas no `scr_story`.
 - Já combinados e ainda NÃO programados, entram no passo deles: tela de item, bloqueios, barra estilo Undertale, inimigos, escuro do túnel com lampião, troca de tela, cutscenes.
@@ -98,7 +99,7 @@ Regras dos sprites:
 - Colisão é com o Claude. Na árvore, só o tronco bloqueia.
 
 Já existem com provisório: spr_player_right/left/up/down, spr_face_boy, spr_sword, spr_axe, spr_stick, spr_clock_disc, spr_save, spr_save_sparkle, spr_face_save. Do Claude: spr_heart, spr_dialogue_arrow, spr_clock_frame, spr_font. Só teste: spr_wall, spr_test_npc, spr_face_test_npc.
-Passo 2 (provisórios no tema): spr_house, spr_house_back, spr_door, spr_window, spr_table, spr_table_dinner, spr_bed, spr_floor, spr_wall_top, spr_wall_side, spr_grass, spr_bush, spr_fence, spr_path.
+Passo 2 (provisórios no tema): spr_house, spr_house_back, spr_door, spr_window, spr_table, spr_table_dinner, spr_bed, spr_floor, spr_wall_top, spr_grass, spr_bush, spr_fence, spr_path.
 Lista completa do que falta: dossiê, arquivo 16.
 
 
@@ -131,7 +132,7 @@ Os números ficam no script `scr_config`.
 
 **Espaço.** Conversa, interage, usa o item escolhido e avança a fala.
 
-**Vida.** 6 corações. TODO golpe tira meio. O coração que cai cura 1 inteiro. Só baús aumentam o máximo. Ao morrer, volta pra um ponto fixo com os itens.
+**Vida.** 5 corações (mudou de 6 em 31/12/2026). Os baús vão precisar de lugar no painel pros corações a mais: resolver quando chegarem. TODO golpe tira meio. O coração que cai cura 1 inteiro. Só baús aumentam o máximo. Ao morrer, volta pra um ponto fixo com os itens.
 
 **Painel.** Corações | 6 espaços | sticks "3/8" (some depois da escada) | relógio. Teclas 1 a 6 ou rodinha escolhem o item. Sem contador de chaves. Máximo na história: 5 itens (espada, machado, pá, lampião, chave). A página arrancada não é item.
 
@@ -139,7 +140,7 @@ Os números ficam no script `scr_config`.
 
 **Ambientes** (`scr_room`). `obj_door` é sólida, com um sprite só (fechada), e tem a variável `target_room`. O player fica na frente, empurra, e é CORTE SECO (sem escurecer): ele aparece do lado da porta de lá que leva de volta, na mesma direção. Bloqueia quem é filho de `obj_solid`.
 - Frente (`rm_front`): estrada de pedras embaixo, mato inquebrável nos lados, cerca em cima. Não dá pra ir além da casa.
-- Casa: 11 bloquinhos por dentro. Embaixo, porta da frente no meio e uma janela de cada lado, como na fachada. Em cima, alinhadas com elas: janela na esquerda e porta dos fundos na direita (ele vê o poço pela janela, diário 3).
+- Casa: 11x6 bloquinhos por dentro, com UMA fileira só de parede em volta. Todas as paredes são o `obj_wall_top` (`spr_wall_top`); o `obj_wall_side` e o `spr_wall_side` deixaram de existir. Embaixo, porta da frente no meio e uma janela de cada lado, como na fachada. Em cima, alinhadas com elas: janela na esquerda e porta dos fundos na direita (ele vê o poço pela janela, diário 3).
 - **Nada se mistura:** o chão (filhos de `obj_ground`: graminha, pedras, piso) some enquanto tem algo em cima (player, móvel, casa, save) e volta quando sai. É a estética que ele quer: crua, sem polimento. O mato cortado (Passo 6) também será filho de `obj_ground`, e o jogo tem que lembrar que foi cortado.
 - Quintal (`rm_garden`): a casa aparece embaixo, só o telhado (`obj_house_back`), com a porta em cima, um pouco pra direita. Poço, árvores e casa na árvore entram aqui.
 

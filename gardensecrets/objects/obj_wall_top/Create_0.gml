@@ -1,1 +1,1 @@
-// PAREDE DE CIMA da casa: bloqueia.
+// PAREDE da casa, em todos os lados: bloqueia.

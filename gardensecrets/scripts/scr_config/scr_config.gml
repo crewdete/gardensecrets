@@ -31,7 +31,7 @@
 #macro DIARY_ROWS 8        // e linhas por página
 
 // --- Vida e itens ---
-#macro START_HP 6          // corações no começo
+#macro START_HP 5          // corações no começo
 #macro ITEM_SLOTS 6        // espaços do painel
 
 // --- Relógio e save ---

@@ -28,11 +28,11 @@ for (var i = 0; i < global.hp_max; i++) {
 	}
 	draw_sprite(spr_heart, _frame, _x + 4 + i * 10, _y + 8);
 }
-draw_box(_x + 66, _y, 1, GAME_H - MAP_H, COLOR_LIGHT);
+draw_box(_x + 56, _y, 1, GAME_H - MAP_H, COLOR_LIGHT);
 
 // Os 6 espaços. O escolhido fica aceso
 for (var i = 0; i < ITEM_SLOTS; i++) {
-	var _sx = _x + 69 + i * 15;
+	var _sx = _x + 59 + i * 15;
 	var _on = (i == global.item_selected);
 	draw_box(_sx, _y + 4, 16, 16, COLOR_LIGHT);
 	if (!_on) {
@@ -49,12 +49,12 @@ for (var i = 0; i < ITEM_SLOTS; i++) {
 		}
 	}
 }
-draw_box(_x + 163, _y, 1, GAME_H - MAP_H, COLOR_LIGHT);
+draw_box(_x + 152, _y, 1, GAME_H - MAP_H, COLOR_LIGHT);
 
 // Sticks
 if (global.show_sticks) {
-	draw_sprite(spr_stick, 0, _x + 163, _y + 6);
-	draw_letters(_x + 175, _y + 9, string(global.sticks) + "/" + string(global.sticks_goal), COLOR_LIGHT);
+	draw_sprite(spr_stick, 0, _x + 159, _y + 6);
+	draw_letters(_x + 174, _y + 9, string(global.sticks) + "/" + string(global.sticks_goal), COLOR_LIGHT);
 }
 
 // Relógio: o disco gira, e o visor tampa a metade de baixo
