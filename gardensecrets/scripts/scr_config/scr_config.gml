@@ -40,7 +40,7 @@
 #macro SAVE_SPARKLE_TIME 75 // quanto dura o brilhinho antes do ícone
 
 // --- NPCs ---
-#macro NPC_MOVE_TIME 8     // quanto um NPC demora pra andar 1 bloquinho (o player é 11)
+#macro NPC_MOVE_TIME 13    // quanto um NPC demora pra andar 1 bloquinho (o player é 11)
 
 // --- Teste ---
 #macro SKIP_OPENING false  // true = pula a abertura e a chegada, pra testar mais rápido

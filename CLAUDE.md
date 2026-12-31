@@ -16,7 +16,7 @@ Onde está cada coisa:
 - Passo 2 (CASA): **testado com F5 e aprovado por ele em 30/12/2026** (programação). Faltam os desenhos dele. `rm_front` (frente, o jogo começa nela), `rm_house`, `rm_garden` (quintal dos fundos). SEM tilesets: cada peça é um objeto com sprite próprio.
 - **Ajustes testados com F5 e aprovados em 31/12/2026:** parede única na casa, 5 corações, painel com o stick sem encostar na barra nem no número.
 - Livro versão 3: narração do livro antigo (ele prefere esse jeito de contar) + diálogos, pai e bullying da versão nova. Dossiê aprovado, não precisa refazer.
-- **Desenhos DELE (nunca sobrescrever), 31/12/2026:** spr_player_* e spr_mom_* (4 direções, 2 quadros cada, a mãe com trancinhas), spr_face_boy, spr_face_mom, spr_house, spr_house_back, spr_door, spr_floor, spr_grass, spr_bush, spr_fence, spr_path, spr_table, spr_table_dinner, spr_stick, spr_clock_disc, spr_save (coração vazio que se enche), spr_save_sparkle. Ainda faltam: spr_wall_top, spr_window, spr_bed, spr_face_save, spr_sword, spr_axe. Ele quer manter como estão: spr_dialogue_arrow, spr_talk, spr_heart.
+- **Desenhos DELE (nunca sobrescrever), 31/12/2026:** spr_player_* e spr_mom_* (4 direções, 2 quadros cada, a mãe com trancinhas), spr_face_boy, spr_face_mom, spr_house, spr_house_back, spr_door, spr_floor, spr_grass, spr_bush, spr_fence, spr_path, spr_table, spr_table_dinner, spr_stick, spr_clock_disc, spr_save (coração vazio que se enche), spr_save_sparkle. Também dele: spr_window. O spr_bush atual (opção B, folhas tipo foguinho) foi feito pelo Claude a pedido dele. **Ainda faltam:** spr_wall_top, spr_bed, spr_face_save, spr_sword, spr_axe. Ele quer manter como estão: spr_dialogue_arrow, spr_talk, spr_heart.
 - Livro também em inglês: `docs/gardensecrets-livro-en.pdf`, fonte `docs/fonte/livro-en.txt`. Mudou um, mudar o outro.
 - Passo 3 (MÃE): **testado com F5 e aprovado por ele em 31/12/2026.** Abertura (`obj_arrival`), mãe (`obj_mom`), setinha, porta do jardim trancada até falar com ela. Ele mudou umas falas no `scr_story`.
 - Já combinados e ainda NÃO programados, entram no passo deles: tela de item, bloqueios, barra estilo Undertale, inimigos, escuro do túnel com lampião, troca de tela, cutscenes.
@@ -68,7 +68,7 @@ LIMITES (pedidos pelo usuário, valem sempre):
 4. **O projeto tem que estar FECHADO no GameMaker (pode ficar na página inicial) enquanto o Claude aplica mudanças.** Depois o usuário abre, aperta F5 e testa. Motivo: em 30/12/2026 ele estava aberto, recarregou só uma parte e, no F5, salvou por cima sem as peças novas. O Claude confere o título da janela do GameMaker antes de copiar.
    Se ele desenhou algo, salvar antes de fechar.
 5. O usuário diz o que ficou bom, o que ficou ruim, ou copia o erro.
-6. Em TODO passo, o Claude lista TODOS os sprites que o usuário precisa desenhar (nome, tamanho, cor e o que é), sem esquecer nenhum.
+6. Em TODO passo, o Claude lista TODOS os sprites que o usuário precisa desenhar (nome, tamanho, cor e o que é), sem esquecer nenhum. **E TODA mensagem termina com a listinha do que ele ainda precisa desenhar** (pedido em 31/12/2026).
 7. Funcionando, ele desenha os sprites, monta o cenário, e a gente vai pro próximo passo.
 
 O GitHub é o backup: no fim de cada passo, lembrar de fazer commit e push, ou perguntar se quer que o Claude faça. Não mexer na branch main sem pedido.
@@ -139,7 +139,7 @@ Os números ficam no script `scr_config`.
 **Relógio.** Redondo, como o do Minecraft: disco metade sol, metade noite, com um visor fixo que tampa a parte de baixo. Anda pelo PROGRESSO (`day_advance`), não em tempo real. **Gira só no sentido horário, nunca volta:** pra chegar na manhã seguinte, completa a volta.
 
 **Ambientes** (`scr_room`). `obj_door` é sólida, com um sprite só (fechada), e tem a variável `target_room`. O player fica na frente, empurra, e é CORTE SECO (sem escurecer): ele aparece do lado da porta de lá que leva de volta, na mesma direção. Bloqueia quem é filho de `obj_solid`.
-- Frente (`rm_front`): estrada de pedras embaixo, mato inquebrável nos lados, cerca em cima. Não dá pra ir além da casa.
+- Frente (`rm_front`): estrada de pedras embaixo, mato inquebrável nos lados, cerca em cima (na 2ª linha, ele mudou de lugar). Não dá pra ir além da casa.
 - Casa: 11x6 bloquinhos por dentro, com UMA fileira só de parede em volta. Todas as paredes são o `obj_wall_top` (`spr_wall_top`); o `obj_wall_side` e o `spr_wall_side` deixaram de existir. Embaixo, porta da frente no meio e uma janela de cada lado, como na fachada. Em cima, alinhadas com elas: janela na esquerda e porta dos fundos na direita (ele vê o poço pela janela, diário 3).
 - **Nada se mistura:** o chão (filhos de `obj_ground`: graminha, pedras, piso) some enquanto tem algo em cima (player, móvel, casa, save) e volta quando sai. É a estética que ele quer: crua, sem polimento. O mato cortado (Passo 6) também será filho de `obj_ground`, e o jogo tem que lembrar que foi cortado.
 - Quintal (`rm_garden`): a casa aparece embaixo, só o telhado (`obj_house_back`), com a porta em cima, um pouco pra direita. Poço, árvores e casa na árvore entram aqui.
@@ -167,7 +167,9 @@ Os números ficam no script `scr_config`.
 
 **Sinal de conversa.** TODO NPC tem uma setinha (`spr_talk`, igual à do balão, pequena, subindo e descendo) em cima da cabeça, sem o fundo do cenário só onde ela está, enquanto o player ainda precisa falar com ele. Falou, some. Volta só quando ele tiver assunto novo.
 
-**NPCs andando.** Só a mãe tem 4 sprites (como o player), e tem colisão parada e andando. Os outros têm menos: só se mexem no final e durante as tarefas deles.
+**Animação parada (de propósito).** O menino, a mãe e todos os NPCs ficam animados mesmo sem andar (2 quadros, 2 por segundo). Não mudar.
+
+**NPCs andando.** A mãe leva 13 quadros por bloquinho (`NPC_MOVE_TIME`), um pouco mais devagar que o menino (11). Só a mãe tem 4 sprites (como o player), e tem colisão parada e andando. Os outros têm menos: só se mexem no final e durante as tarefas deles.
 
 **Tela de item.** Sprite maior e detalhado, nome e dica de uso.
 
