@@ -37,9 +37,13 @@ function save_spawn() {
 	}
 
 	for (var d = SAVE_DISTANCE; d >= 1; d--) {
-		var _n = array_length(_rings[d]);
+		// Atrás de uma árvore não: ninguém ia ver
+		var _spots = array_filter(_rings[d], function(_s) {
+			return !under_tree(_s[0] * TILE, _s[1] * TILE);
+		});
+		var _n = array_length(_spots);
 		if (_n > 0) {
-			var _spot = _rings[d][irandom(_n - 1)];
+			var _spot = _spots[irandom(_n - 1)];
 			instance_create_depth(_spot[0] * TILE, _spot[1] * TILE, 10, obj_save);
 			return;
 		}

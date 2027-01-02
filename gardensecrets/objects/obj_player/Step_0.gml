@@ -41,10 +41,10 @@ if (move_timer == 0) {
 	}
 }
 
-// Espaço: conversa com quem estiver na frente
+// Espaço: conversa com quem estiver na frente (escondido atrás de uma árvore, não)
 if (move_timer == 0 && !room_changing() && keyboard_check_pressed(vk_space)) {
 	var _front = collision_point(x + dir_x[facing] * TILE + TILE / 2, y + dir_y[facing] * TILE + TILE / 2, obj_npc, false, true);
-	if (_front != noone) {
+	if (_front != noone && !under_tree(x, y)) {
 		_front.look_at_player();
 		_front.talk();
 	}

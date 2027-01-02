@@ -24,7 +24,7 @@ open = function(_lines) {
 		}
 	}
 	// Player na parte de cima do mapa: o balão vai pra baixo, pra não tampar ele
-	at_bottom = instance_exists(obj_player) && obj_player.y < TILE * 5;
+	at_bottom = instance_exists(obj_player) && obj_player.y < TILE * 6;
 	shaking = pages[0].shake;
 }
 

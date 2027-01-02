@@ -10,7 +10,7 @@ function state_new() {
 	global.item_selected = 0;
 	global.sticks = 0;
 	global.sticks_goal = 8;
-	global.show_sticks = true;   // some depois que a escada for consertada
+	global.show_sticks = false;  // aparece quando ele acha a escada quebrada, some depois do conserto
 	global.day = 1;
 	global.day_progress = 0;     // 0 = de manhã, 1 = noite
 	global.save_waiting = false; // o save apareceu e ainda não foi pego

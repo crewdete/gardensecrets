@@ -33,6 +33,10 @@ for (var i = 0; i < 4; i++) {
 		hold_dir = i;
 	}
 }
+// Segurando duas teclas: vale a que ele estava usando pra trocar de tela
+if (room_changing() && keyboard_check(dir_key[obj_game.came_facing])) {
+	hold_dir = obj_game.came_facing;
+}
 
 // Vira pra direção e anda 1 bloquinho, se der.
 // Porta é sólida: ele fica do lado de fora, e empurrar ela troca de ambiente.
@@ -43,6 +47,14 @@ walk = function(_dir) {
 	var _x = x + dir_x[_dir] * TILE;
 	var _y = y + dir_y[_dir] * TILE;
 	var _door = door_at(_x, _y);
+	// Saindo pela borda da tela: só passa onde tem um obj_exit virado pra esse lado
+	if (_x < 0 || _y < 0 || _x >= room_width || _y >= MAP_H) {
+		var _exit = exit_at(x, y, _dir);
+		if (_exit != noone) {
+			room_change(_exit.target_room, true);
+		}
+		return;
+	}
 	if (_door != noone) {
 		_door.push();
 	} else if (tile_free(_x, _y)) {

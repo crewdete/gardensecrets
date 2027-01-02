@@ -1,7 +1,11 @@
-// Entrou numa room por uma porta
+// Entrou numa room por uma porta ou pela borda da tela
 if (came_from != noone) {
 	if (instance_exists(obj_player)) {
-		door_arrive(came_from, came_facing);
+		if (came_edge) {
+			edge_arrive(came_facing, came_x, came_y);
+		} else {
+			door_arrive(came_from, came_facing);
+		}
 	}
 	came_from = noone;
 }

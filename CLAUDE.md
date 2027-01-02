@@ -11,7 +11,7 @@ Onde está cada coisa:
 - `docs/gardensecrets-fases.pdf` é ANTIGO, não usar.
 - Para mudar os PDFs: editar `docs/fonte/dossie.html` ou `docs/fonte/livro.txt` e rodar `bash docs/fonte/gerar-pdfs.sh`.
 
-## Estado atual (31/12/2026)
+## Estado atual (02/01/2027)
 - Aplicado no jogo: 12x12, tela 20x10, cores novas, balão de fala, painel, relógio e save. **O usuário testou com F5 e aprovou.** O relógio agora gira só no sentido horário (falta ele confirmar que viu).
 - Passo 2 (CASA): **testado com F5 e aprovado por ele em 30/12/2026** (programação). Faltam os desenhos dele. `rm_front` (frente, o jogo começa nela), `rm_house`, `rm_garden` (quintal dos fundos). SEM tilesets: cada peça é um objeto com sprite próprio.
 - **Ajustes testados com F5 e aprovados em 31/12/2026:** parede única na casa, 5 corações, painel com o stick sem encostar na barra nem no número.
@@ -19,7 +19,8 @@ Onde está cada coisa:
 - **Desenhos DELE (nunca sobrescrever), 31/12/2026:** spr_player_* e spr_mom_* (4 direções, 2 quadros cada, a mãe com trancinhas), spr_face_boy, spr_face_mom, spr_house, spr_house_back, spr_door, spr_floor, spr_grass, spr_bush, spr_fence, spr_path, spr_table, spr_table_dinner, spr_stick, spr_clock_disc, spr_save (coração vazio que se enche), spr_save_sparkle. Também dele: spr_window. O spr_bush atual (opção B, folhas tipo foguinho) foi feito pelo Claude a pedido dele. **Ainda faltam:** spr_wall_top, spr_bed, spr_face_save, spr_sword, spr_axe. Ele quer manter como estão: spr_dialogue_arrow, spr_talk, spr_heart.
 - Livro também em inglês: `docs/gardensecrets-livro-en.pdf`, fonte `docs/fonte/livro-en.txt`. Mudou um, mudar o outro.
 - Passo 3 (MÃE): **testado com F5 e aprovado por ele em 31/12/2026.** Abertura (`obj_arrival`), mãe (`obj_mom`), setinha, porta do jardim trancada até falar com ela. Ele mudou umas falas no `scr_story`.
-- Já combinados e ainda NÃO programados, entram no passo deles: tela de item, bloqueios, barra estilo Undertale, inimigos, escuro do túnel com lampião, troca de tela, cutscenes.
+- Passo 4 (QUINTAL): **testado com F5 e aprovado por ele em 02/01/2027.** Troca de tela pela borda pronta. Peças novas: `obj_well`, `obj_lantern`, `obj_tree`, `obj_treehouse`, `obj_ladder` (quebrada; o conserto é do Passo 5) e `obj_exit` (saída invisível na borda, variável `target_room`; saída deitada só vale pra cima e pra baixo, em pé só pros lados). Tela nova: `rm_treehouse_yard`. Faltam os desenhos dele: spr_well_closed, spr_lantern_off, spr_tree (2 quadros), spr_treehouse, spr_ladder_broken.
+- Já combinados e ainda NÃO programados, entram no passo deles: tela de item, bloqueios, barra estilo Undertale, inimigos, escuro do túnel com lampião, cutscenes.
 
 
 ## 1. COMO FALAR COM O USUÁRIO
@@ -86,8 +87,9 @@ Ser honesto: se não conseguiu testar alguma coisa, dizer.
 
 Tamanhos (múltiplos de 12):
 - Player, NPC, item, inimigo, mato, porta: 12x12
-- Tronco caído 36x12, escada 12x24, mesa 36x12, cama 12x24, casa vista do quintal 60x36, poço 24x24, caixa da família 36x24, árvore e casa na árvore 48x60, casa 60x48
+- Tronco caído 36x12, escada 12x24, mesa 36x12, cama 12x24, casa vista do quintal 60x36, poço 36x48 (com os braços), lanterna do poço 12x12, caixa da família 36x24, árvore 36x48 (2 quadros, vento pra direita, 2 por segundo), casa na árvore 48x60, casa 60x48
 - Rosto do balão: 22x22. Disco do relógio: 28x28. Tela de item: 48x48 (sugestão).
+- **Usar os sprites que ele já fez:** pra mudar um arranjo (ex.: a curva do caminho de pedras), só reposicionar as peças. Não criar sprite nem objeto novo, nem mexer no dele, sem ser realmente necessário.
 - Coisa grande é UM sprite só. Árvore: tronco e copa no mesmo desenho; o código cuida da colisão e da profundidade. Exceção: a porta é separada da casa.
 - Chão, parede, cerca, mato, graminha e caminho são peças de 12x12 que se repetem, cada uma com seu sprite e seu objeto (nada de folha de tiles com peça vazia). O usuário arrasta pra room, ou segura Alt e clica pra pintar várias.
 - Pouca variação, consistente, como jogo de Game Boy: um desenho só de cada coisa. Graminha e mato têm animaçãozinha (2 quadros, ele pode pôr mais).
@@ -134,7 +136,7 @@ Os números ficam no script `scr_config`.
 
 **Vida.** 5 corações (mudou de 6 em 31/12/2026). Os baús vão precisar de lugar no painel pros corações a mais: resolver quando chegarem. TODO golpe tira meio. O coração que cai cura 1 inteiro. Só baús aumentam o máximo. Ao morrer, volta pra um ponto fixo com os itens.
 
-**Painel.** Corações | 6 espaços | sticks "3/8" (some depois da escada) | relógio. Teclas 1 a 6 ou rodinha escolhem o item. Sem contador de chaves. Máximo na história: 5 itens (espada, machado, pá, lampião, chave). A página arrancada não é item.
+**Painel.** Corações | 6 espaços | sticks "3/8" (só aparece depois que ele olha a escada quebrada, some depois do conserto) | relógio. Teclas 1 a 6 ou rodinha escolhem o item. Sem contador de chaves. Máximo na história: 5 itens (espada, machado, pá, lampião, chave). A página arrancada não é item.
 
 **Relógio.** Redondo, como o do Minecraft: disco metade sol, metade noite, com um visor fixo que tampa a parte de baixo. Anda pelo PROGRESSO (`day_advance`), não em tempo real. **Gira só no sentido horário, nunca volta:** pra chegar na manhã seguinte, completa a volta.
 
@@ -143,6 +145,10 @@ Os números ficam no script `scr_config`.
 - Casa: 11x6 bloquinhos por dentro, com UMA fileira só de parede em volta. Todas as paredes são o `obj_wall_top` (`spr_wall_top`); o `obj_wall_side` e o `spr_wall_side` deixaram de existir. Embaixo, porta da frente no meio e uma janela de cada lado, como na fachada. Em cima, alinhadas com elas: janela na esquerda e porta dos fundos na direita (ele vê o poço pela janela, diário 3).
 - **Nada se mistura:** o chão (filhos de `obj_ground`: graminha, pedras, piso) some enquanto tem algo em cima (player, móvel, casa, save) e volta quando sai. É a estética que ele quer: crua, sem polimento. O mato cortado (Passo 6) também será filho de `obj_ground`, e o jogo tem que lembrar que foi cortado.
 - Quintal (`rm_garden`): a casa aparece embaixo, só o telhado (`obj_house_back`), com a porta em cima, um pouco pra direita. Poço, árvores e casa na árvore entram aqui.
+
+**Mundo aberto (decidido por ele em 31/12/2026).** As telas de fora se encaixam como monitores lado a lado: sai pela borda de uma, aparece na mesma altura na outra. Nada de mato fechando as bordas; lado sem tela só não deixa passar, por enquanto. A cerca é contínua, "infinita" pros dois lados, e é o limite de baixo. Quintal: poço no centro da casa, árvores dos lados. Casa na árvore: tela de CIMA do quintal, num corredor natural de árvores. A biblioteca fica no OESTE, como no livro. O tamanho e o mapa do mundo NÃO estão decididos: é grande, e entre um lugar importante e outro tem telas só de floresta, vazias, pro player até se perder. As telas novas entram conforme a história pede. **Nas telas: nenhuma árvore encosta em outra nem na borda, nem 1 pixel.** Troca de tela é corte seco, igual no Woodland (conferido quadro a quadro no vídeo, até no farol).
+
+**O que ele fala de quantidade de telas e posição é só exemplo. Se não bater com o livro, vale SEMPRE o livro.**
 
 **Mesa** (`obj_table`). Variável `dinner`: desligada = `spr_table` (sem pratos, de manhã); ligada = `spr_table_dinner` (jantar servido, no fim do dia). FALTA programar, junto com a cena do jantar: ao interagir, menino e mãe ficam um em cada ponta, de frente, e o player trava até o jantar acabar. No jantar 2 a história pede só 1 prato (a mãe não come): perguntar.
 
@@ -197,7 +203,7 @@ Um passo por vez. Só passar pro próximo quando o usuário disser que o atual f
 1. ANDAR e sistemas (fala, painel, relógio, save): feito e aprovado.
 2. CASA: frente, casa e quintal dos fundos, portas, troca de ambiente. Feito e aprovado, faltam os desenhos dele.
 3. MÃE: abertura, chegada, conversa em casa. Feito e aprovado.
-4. QUINTAL: poço, lanterna, colisão das árvores, troca de tela.
+4. QUINTAL: poço, lanterna, colisão das árvores, troca de tela. Feito e aprovado, faltam os desenhos dele.
 5. STICKS: coleta, tela de item, bloqueio e conserto da escada.
 6. ESPADA: casa na árvore por dentro, espada, mato, coração com 50% de chance.
 

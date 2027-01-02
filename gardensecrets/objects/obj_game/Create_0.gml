@@ -20,4 +20,7 @@ shake_x = 0;       // tremor, em pixels do monitor
 shake_y = 0;
 timer = 0;
 came_from = noone;         // de onde veio, enquanto troca de room por uma porta
+came_edge = false;         // saiu pela borda da tela, e não por uma porta
+came_x = 0;
+came_y = 0;
 came_facing = 3;           // e pra onde o player estava olhando

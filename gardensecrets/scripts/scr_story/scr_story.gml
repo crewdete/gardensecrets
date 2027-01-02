@@ -70,3 +70,28 @@ function story_garden_locked() {
 		line("boy", "I have to ask Mom first."),
 	];
 }
+
+// ---------------- POÇO, no jardim ----------------
+function story_well() {
+	return [
+		line("boy", "A well. Somebody nailed it shut."),
+		line("boy", "The lantern hasn't been lit in years."),
+		line("boy", "I'm not afraid of a well."),
+		line("boy", "..."),
+	];
+}
+
+// Olhar o poço de novo
+function story_well_again() {
+	return [
+		line("boy", "I'm not afraid."),
+	];
+}
+
+
+// ---------------- ESCADA DA CASA NA ÁRVORE, quebrada ----------------
+function story_ladder_broken() {
+	return [
+		line("boy", "It's broken. Maybe I could mend it with some sticks."),
+	];
+}

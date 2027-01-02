@@ -87,10 +87,14 @@ Falar de novo (sem setinha):
 Porta do jardim, antes de falar com ela:
 > Boy: I have to ask Mom first.
 
-**Poço**
-> Boy: It hasn't been lit in years.
+**Poço** (a lanterna fica pendurada nos braços dele)
+> Boy: A well. Somebody nailed it shut.
+> Boy: The lantern hasn't been lit in years.
 > Boy: I'm not afraid of a well.
 > Boy: ...
+
+Olhar de novo:
+> Boy: I'm not afraid.
 
 **Jarra no quintal**
 > Boy: A jar. It smells of honey.
