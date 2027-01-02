@@ -69,6 +69,7 @@ LIMITES (pedidos pelo usuário, valem sempre):
 4. **O projeto tem que estar FECHADO no GameMaker (pode ficar na página inicial) enquanto o Claude aplica mudanças.** Depois o usuário abre, aperta F5 e testa. Motivo: em 30/12/2026 ele estava aberto, recarregou só uma parte e, no F5, salvou por cima sem as peças novas. O Claude confere o título da janela do GameMaker antes de copiar.
    Se ele desenhou algo, salvar antes de fechar.
 5. O usuário diz o que ficou bom, o que ficou ruim, ou copia o erro.
+   **Antes de toda entrega, rodar o robô:** `bash tools/robo/testar.sh` (continuidade, todos os bloquinhos, jogando sozinho e jogos novos; usa uma cópia e não toca no save dele). Só a continuidade, em 1 segundo: `perl tools/robo/continuidade.pl`. Tela nova: incluir no `robo_create.gml`.
 6. Em TODO passo, o Claude lista TODOS os sprites que o usuário precisa desenhar (nome, tamanho, cor e o que é), sem esquecer nenhum. **E TODA mensagem termina com a listinha do que ele ainda precisa desenhar** (pedido em 31/12/2026).
 7. Funcionando, ele desenha os sprites, monta o cenário, e a gente vai pro próximo passo.
 
@@ -149,11 +150,13 @@ Os números ficam no script `scr_config`.
 
 **Mundo aberto (decidido por ele em 31/12/2026).** As telas de fora se encaixam como monitores lado a lado: sai pela borda de uma, aparece na mesma altura na outra. Nada de mato fechando as bordas; lado sem tela só não deixa passar, por enquanto. A cerca é contínua, "infinita" pros dois lados, e é o limite de baixo. Quintal: poço no centro da casa, árvores dos lados. Casa na árvore: tela de CIMA do quintal, num corredor natural de árvores. A biblioteca fica no OESTE, como no livro. O tamanho e o mapa do mundo NÃO estão decididos: é grande, e entre um lugar importante e outro tem telas só de floresta, vazias, pro player até se perder. As telas novas entram conforme a história pede. **Regra das bordas (dele, 02/01/2027):** numa borda por onde dá pra passar pra outra tela, não pode ter NADA que bloqueia (árvore, NPC, obstáculo), nem do lado de cá nem no lugar onde ele chega. Perto da borda pode. Árvores não encostam uma na outra. Troca de tela é corte seco, igual no Woodland (conferido quadro a quadro no vídeo, até no farol).
 
+**CONTINUIDADE (muito importante pra ele, 02/01/2027).** Uma tela começa exatamente de onde a outra parou: trilha, pedrinhas, cerca, mato, e o que se vê do lado de fora das portas. O robô confere isso e lista as "pontas" que esperam a próxima tela (ex.: a trilha da casa na árvore sai por cima em x 108). Se ele ou o Claude errar, avisar.
+
 **O que ele fala de quantidade de telas e posição é só exemplo. Se não bater com o livro, vale SEMPRE o livro.**
 
 **Mesa** (`obj_table`). Variável `dinner`: desligada = `spr_table` (sem pratos, de manhã); ligada = `spr_table_dinner` (jantar servido, no fim do dia). FALTA programar, junto com a cena do jantar: ao interagir, menino e mãe ficam um em cada ponta, de frente, e o player trava até o jantar acabar. No jantar 2 a história pede só 1 prato (a mãe não come): perguntar.
 
-**Save.** UM por dia, com o relógio na metade. Brilhinho, depois ícone, a 3 bloquinhos do player (contados andando), em chão livre onde dá pra chegar. Se não couber, 2, depois 1 (e só num canto apertado, 4 a 7). **Nunca nos bloquinhos da borda da tela**, nem atrás de árvore. Passou por cima: grava e mostra "Game saved.". Trocou de tela sem pegar: aparece de novo perto dele. Abrir o jogo a partir do save entra junto com o menu.
+**Save.** UM por dia, com o relógio na metade. Brilhinho, depois ícone, num lugar sorteado dentro de um RAIO de 7 bloquinhos do player (`SAVE_DISTANCE`, contados andando), em chão livre onde dá pra chegar. **Nunca nos bloquinhos da borda da tela**, nem atrás de árvore. Passou por cima: grava e mostra "Game saved.". Trocou de tela sem pegar: aparece de novo perto dele. Abrir o jogo a partir do save entra junto com o menu.
 
 **Balão de fala** (`scr_dialogue`, `dialogue_start([line("quem", "texto", treme)])`):
 - Claro com letra escura, moldura com risquinhos, cantos arredondados. 2 linhas de 18 letras. O que não cabe continua no próximo balão. Palavra nunca é cortada.

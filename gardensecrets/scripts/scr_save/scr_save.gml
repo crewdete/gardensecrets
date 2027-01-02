@@ -4,53 +4,44 @@
 
 #macro SAVE_FILE "save.json"
 
-/// Coloca o save perto do player, num chão livre onde dê pra chegar.
-/// Tenta a SAVE_DISTANCE bloquinhos (3). Se não couber, 2, depois 1.
-/// Num canto apertado onde nada disso serve, procura mais longe: 4, 5, 6, 7.
+/// Coloca o save perto do player, num lugar sorteado dentro de um raio de SAVE_DISTANCE
+/// bloquinhos (contados andando). Sempre em chão livre onde dá pra chegar, e nunca na
+/// borda da tela nem escondido atrás de uma árvore.
 function save_spawn() {
 	if (!instance_exists(obj_player) || instance_exists(obj_save)) {
 		return;
 	}
-	var _cols = room_width div TILE;
-	var _start = [obj_player.x div TILE, obj_player.y div TILE];
+	var _start = [obj_player.x, obj_player.y];
 	var _seen = {};
-	variable_struct_set(_seen, string(_start[1] * _cols + _start[0]), true);
+	_seen[$ string(_start)] = true;
 
 	// Anda pelo chão livre a partir do player, 1 bloquinho de cada vez
-	var _rings = [[_start]];
-	var _far = SAVE_DISTANCE + 4;
-	for (var d = 1; d <= _far; d++) {
-		var _ring = [];
-		var _last = _rings[d - 1];
-		for (var i = 0; i < array_length(_last); i++) {
+	var _ring = [_start];
+	var _spots = [];
+	repeat (SAVE_DISTANCE) {
+		var _next = [];
+		for (var i = 0; i < array_length(_ring); i++) {
 			for (var k = 0; k < 4; k++) {
-				var _cx = _last[i][0] + lengthdir_x(1, k * 90);
-				var _cy = _last[i][1] + lengthdir_y(1, k * 90);
-				_cx = round(_cx);
-				_cy = round(_cy);
-				var _key = string(_cy * _cols + _cx);
-				if (!variable_struct_exists(_seen, _key) && tile_free(_cx * TILE, _cy * TILE)) {
-					variable_struct_set(_seen, _key, true);
-					array_push(_ring, [_cx, _cy]);
+				var _x = _ring[i][0] + obj_player.dir_x[k] * TILE;
+				var _y = _ring[i][1] + obj_player.dir_y[k] * TILE;
+				var _key = string([_x, _y]);
+				if (_seen[$ _key] != undefined || !tile_free(_x, _y)) {
+					continue;
+				}
+				_seen[$ _key] = true;
+				array_push(_next, [_x, _y]);
+				var _edge = (_x == 0 || _y == 0 || _x == room_width - TILE || _y == MAP_H - TILE);
+				if (!_edge && !under_tree(_x, _y)) {
+					array_push(_spots, [_x, _y]);
 				}
 			}
 		}
-		array_push(_rings, _ring);
+		_ring = _next;
 	}
 
-	for (var i = 1; i <= _far; i++) {
-		var d = (i <= SAVE_DISTANCE) ? SAVE_DISTANCE + 1 - i : i; // 3, 2, 1, 4, 5, 6, 7
-		// Atrás de uma árvore não: ninguém ia ver. Nos bloquinhos da borda da tela também não
-		var _spots = array_filter(_rings[d], function(_s) {
-			var _edge = (_s[0] == 0 || _s[1] == 0 || _s[0] == room_width div TILE - 1 || _s[1] == MAP_H div TILE - 1);
-			return !_edge && !under_tree(_s[0] * TILE, _s[1] * TILE);
-		});
-		var _n = array_length(_spots);
-		if (_n > 0) {
-			var _spot = _spots[irandom(_n - 1)];
-			instance_create_depth(_spot[0] * TILE, _spot[1] * TILE, 10, obj_save);
-			return;
-		}
+	if (array_length(_spots) > 0) {
+		var _spot = _spots[irandom(array_length(_spots) - 1)];
+		instance_create_depth(_spot[0], _spot[1], 10, obj_save);
 	}
 }
 

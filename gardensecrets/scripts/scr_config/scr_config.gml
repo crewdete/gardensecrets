@@ -36,7 +36,7 @@
 
 // --- Relógio e save ---
 #macro CLOCK_STEPS 8       // em quantos passos o relógio vai do dia pra noite
-#macro SAVE_DISTANCE 3     // a quantos bloquinhos do player o save aparece
+#macro SAVE_DISTANCE 7     // raio, em bloquinhos, em volta do player onde o save pode aparecer
 #macro SAVE_SPARKLE_TIME 75 // quanto dura o brilhinho antes do ícone
 
 // --- NPCs ---
