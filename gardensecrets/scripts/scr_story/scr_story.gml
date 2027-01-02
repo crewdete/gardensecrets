@@ -95,3 +95,11 @@ function story_ladder_broken() {
 		line("boy", "It's broken. Maybe I could mend it with some sticks."),
 	];
 }
+
+// Olhar a escada de novo
+function story_ladder_again() {
+	return [
+		line("boy", "Maybe I could mend it with"),
+		line("boy", "some sticks."),
+	];
+}

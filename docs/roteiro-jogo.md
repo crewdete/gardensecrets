@@ -32,7 +32,7 @@ Servem pra apontar uma direção ou missão.
 
 | Lugar | Falta | Primeira vez | Quando volta |
 |---|---|---|---|
-| Escada da casa na árvore | 8 sticks | It's broken. Maybe I could mend it with some sticks. | I need more sticks. [RASCUNHO] |
+| Escada da casa na árvore | 8 sticks | It's broken. Maybe I could mend it with some sticks. | Maybe I could mend it with some sticks. |
 | Mato alto | Espada | I need something to cut through this. | igual |
 | Tom | Óculos | Find my spectacles, and I'll show you the library. I'll tell you all I know. | I need my spectacles. |
 | Edith, antes de cavar | Pá | a conversa dela | I need a shovel. |
