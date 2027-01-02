@@ -1,6 +1,12 @@
 // A ESCADA da casa na árvore, quebrada. O conserto com os sticks entra no Passo 5.
 event_inherited();
 depth = -60; // na frente da árvore
+arrow_x = 12;             // em cima do telhado da casa na árvore
+arrow_y = -33;
+
+has_news = function() {
+	return !story_done("ladder");
+}
 
 talk = function() {
 	// Da segunda vez em diante, só a última frase

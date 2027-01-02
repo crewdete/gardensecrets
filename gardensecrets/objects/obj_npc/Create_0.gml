@@ -9,6 +9,10 @@ has_news = function() {
 	return false;
 }
 
+// Onde a setinha fica, contando do canto do objeto. Ela some depois da primeira conversa.
+arrow_x = TILE / 2;
+arrow_y = 0;
+
 // Sprites por direção: 0 = direita, 1 = cima, 2 = esquerda, 3 = baixo.
 // Vazio = NPC de um sprite só, que não vira.
 dir_sprite = [];

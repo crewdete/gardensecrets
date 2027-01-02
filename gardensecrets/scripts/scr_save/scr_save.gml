@@ -5,7 +5,8 @@
 #macro SAVE_FILE "save.json"
 
 /// Coloca o save perto do player, num chão livre onde dê pra chegar.
-/// Tenta a SAVE_DISTANCE bloquinhos (3). Se não couber, 2. Se não couber, 1.
+/// Tenta a SAVE_DISTANCE bloquinhos (3). Se não couber, 2, depois 1.
+/// Num canto apertado onde nada disso serve, procura mais longe: 4, 5, 6, 7.
 function save_spawn() {
 	if (!instance_exists(obj_player) || instance_exists(obj_save)) {
 		return;
@@ -17,7 +18,8 @@ function save_spawn() {
 
 	// Anda pelo chão livre a partir do player, 1 bloquinho de cada vez
 	var _rings = [[_start]];
-	for (var d = 1; d <= SAVE_DISTANCE; d++) {
+	var _far = SAVE_DISTANCE + 4;
+	for (var d = 1; d <= _far; d++) {
 		var _ring = [];
 		var _last = _rings[d - 1];
 		for (var i = 0; i < array_length(_last); i++) {
@@ -36,10 +38,12 @@ function save_spawn() {
 		array_push(_rings, _ring);
 	}
 
-	for (var d = SAVE_DISTANCE; d >= 1; d--) {
-		// Atrás de uma árvore não: ninguém ia ver
+	for (var i = 1; i <= _far; i++) {
+		var d = (i <= SAVE_DISTANCE) ? SAVE_DISTANCE + 1 - i : i; // 3, 2, 1, 4, 5, 6, 7
+		// Atrás de uma árvore não: ninguém ia ver. Nos bloquinhos da borda da tela também não
 		var _spots = array_filter(_rings[d], function(_s) {
-			return !under_tree(_s[0] * TILE, _s[1] * TILE);
+			var _edge = (_s[0] == 0 || _s[1] == 0 || _s[0] == room_width div TILE - 1 || _s[1] == MAP_H div TILE - 1);
+			return !_edge && !under_tree(_s[0] * TILE, _s[1] * TILE);
 		});
 		var _n = array_length(_spots);
 		if (_n > 0) {
